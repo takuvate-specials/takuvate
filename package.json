@@ -1,0 +1,9 @@
+{
+  "name": "takuvate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Takuvate: sports betting predictions from live bookmaker odds",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

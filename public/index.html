@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takuvate</title>
+<meta name="description" content="Takuvate: sports predictions from live bookmaker odds for football, tennis, basketball and more. Build a slip and share it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d6e3d'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='20' fill='%23ffd84d' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0a120d);--ink:light-dark(#0f1a13,#e8f0ea);--mut:light-dark(#536357,#94a89a);--pan:light-dark(#fff,#121d16);--line:light-dark(#dbe3dc,#24332a);--pitch:#0d6e3d;--pitch2:#0a5a31;--acc:#ff5a36;--good:light-dark(#0d8a4a,#3ccf7e);--gold:#ffd84d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
+button,select,input{font:600 16px Barlow,sans-serif}
+.top{background:repeating-linear-gradient(90deg,var(--pitch) 0 80px,var(--pitch2) 80px 160px);color:#fff;padding:16px max(3vw,16px) 0}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.top h1{font-size:clamp(32px,5vw,46px);line-height:1;margin:0;font-weight:800}
+.top h1 span{color:var(--gold)}
+.stat{font-size:14px;opacity:.9}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:14px;scrollbar-width:none}
+.tab{all:unset;cursor:pointer;padding:10px 16px;border-radius:10px 10px 0 0;font:800 18px "Barlow Condensed",sans-serif;white-space:nowrap;color:#fff;opacity:.85;min-height:24px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.tab:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,.ev:focus-visible,.op:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.demo{background:var(--gold);color:#1a1a00;padding:8px max(3vw,16px);font-size:14px}
+.wrap{max-width:1360px;margin:0 auto;padding:18px max(3vw,16px) 40px;display:grid;gap:18px;grid-template-columns:300px minmax(0,1fr) 320px;align-items:start}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:14px}
+.pan h2{font-size:22px;margin:0 0 8px;line-height:1.1}
+select,input{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;font-weight:500}
+.list{display:grid;gap:6px;margin-top:10px;max-height:70vh;overflow-y:auto;padding-right:2px}
+.ev{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:9px 11px;border-radius:10px;border:1px solid var(--line)}
+.ev:hover{border-color:var(--pitch)}
+.ev[aria-pressed=true]{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+.ev .tm{font-size:13px;opacity:.8;grid-column:1/-1;display:flex;gap:6px;align-items:center}
+.ev .pr{font:800 16px "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}
+.live{background:var(--acc);color:#fff;border-radius:4px;padding:0 6px;font-size:12px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:#0b1f14;color:#fff;border-radius:12px;padding:14px 18px}
+.board .t{font:800 clamp(18px,3vw,30px)/1.05 "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
+.board .t:last-child{text-align:right}
+.board .mid{font:800 clamp(28px,4vw,42px)/1 "Barlow Condensed",sans-serif;color:var(--gold);text-align:center;white-space:nowrap}
+.board small{display:block;font:500 13px Barlow,sans-serif;opacity:.75;text-align:center;margin-top:4px}
+.gridbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;margin-top:16px}
+.grid,.axh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.axh{font-size:13px;color:var(--mut);text-align:center}
+.ax{font-size:13px;color:var(--mut);display:grid;align-items:center}
+.cell{aspect-ratio:1.4;border-radius:6px;display:grid;place-items:center;font:600 14px "Barlow Condensed",sans-serif;position:relative}
+.cell b{font-size:12px;opacity:.8;position:absolute;top:3px;left:5px;font-weight:600}
+.cell.best{outline:3px solid var(--acc);outline-offset:1px}
+.cap{font-size:13px;color:var(--mut);margin:8px 0 0}
+.mk{margin-top:16px;display:grid;gap:14px}
+.mk h3{font-size:20px;margin:0 0 6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.op{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
+.op:hover{border-color:var(--pitch)}
+.op.on{background:color-mix(in srgb,var(--pitch) 15%,transparent);border-color:var(--pitch)}
+.op .n{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.op .p{font:800 24px/1 "Barlow Condensed",sans-serif}
+.op .o{font-size:13px;color:var(--mut)}
+.bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pitch)}
+.val{justify-self:start;font-size:12px;font-weight:600;color:#fff;background:var(--acc);border-radius:20px;padding:0 7px}
+.side{display:grid;gap:18px;position:sticky;top:12px}
+.ticket{background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ticket .hd{background:var(--pitch);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.ticket .hd h2{margin:0;font-size:22px}
+.ticket .bd{padding:14px 16px;display:grid;gap:10px}
+.pick{display:grid;grid-template-columns:1fr auto auto;gap:2px 10px;align-items:center;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.pick small{grid-column:1;color:var(--mut);font-size:13px}
+.pick .od{font:800 20px "Barlow Condensed",sans-serif;white-space:nowrap}
+.x{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:6px;color:var(--mut)}
+.x:hover{background:var(--line)}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px;font-size:15px}
+.sum span:nth-child(even){text-align:right;font-weight:600;white-space:nowrap}
+.big{font:800 32px/1 "Barlow Condensed",sans-serif;color:var(--good)}
+.btn{border-radius:10px;border:0;padding:10px 14px;min-height:44px;cursor:pointer;background:var(--pitch);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.code{font:600 14px/1.3 Barlow,sans-serif;max-height:7.5em;overflow-y:auto;background:var(--bg);border:2px dashed var(--pitch);border-radius:8px;padding:10px;text-align:center;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 auto}
+.note{font-size:13px;color:var(--mut);margin:0}
+.msg{font-size:13px;min-height:1.2em;color:var(--good);margin:0}
+.warn{background:color-mix(in srgb,var(--acc) 12%,transparent);border-left:3px solid var(--acc);padding:8px 10px;border-radius:6px;font-size:13px;margin:0}
+.vl{display:grid;gap:6px}
+.vi{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}
+.vi b{color:var(--acc);white-space:nowrap}
+.vi small{color:var(--mut)}
+.empty{color:var(--mut);font-size:15px;padding:10px 0;margin:0}
+.err{color:var(--acc)}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--mut);font-size:13px}
+@media(max-width:1150px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.main{grid-column:1/-1;order:-1}.side{position:static}}
+@media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}.main{order:0}.list{max-height:none}.cell b{display:none}.cell{aspect-ratio:1.1;font-size:13px}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><h1>Taku<span>vate</span></h1><span class="stat" id="stat">Loading…</span></div>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Sports"></nav>
+</header>
+<div class="demo" id="demo" hidden>Demo mode: these matches are made up. Add your ODDS_API_KEY to show real fixtures and odds (see README).</div>
+
+<div class="wrap">
+<section class="pan" aria-labelledby="lh">
+<h2 id="lh">Matches</h2>
+<label class="note" for="league">League or tournament</label>
+<select id="league"></select>
+<div class="list" id="list"></div>
+</section>
+
+<main class="pan main" id="main" aria-live="polite"><p class="empty">Pick a match.</p></main>
+
+<div class="side">
+<aside class="ticket" aria-labelledby="th">
+<div class="hd"><h2 id="th">Bet slip</h2><span id="cnt" class="num" style="font-size:20px">0 picks</span></div>
+<div class="bd">
+<div id="picks"></div>
+<label class="note" for="stake">Stake</label>
+<input id="stake" type="number" min="0" step="1" value="1000">
+<div class="sum" id="sum"></div>
+<button class="btn" id="gen">Generate code</button>
+<div id="codebox" hidden>
+<div class="code" id="code"></div>
+<div class="row" style="margin-top:8px"><button class="btn ghost" id="cpc">Copy code</button><button class="btn ghost" id="cpl">Copy picks list</button></div>
+</div>
+<p class="msg" id="msg"></p>
+<details><summary>Load a code</summary>
+<div class="row"><input id="ld" placeholder="Paste code, e.g. TK-…" aria-label="Code to load"><button class="btn" id="ldb">Load</button></div>
+</details>
+<p class="warn">SportyBet booking codes can only be created on SportyBet. Tap "Copy picks list", add those picks there, then tap Book Bet to get its code. The code above reloads this slip on Takuvate.</p>
+<button class="btn ghost" id="clr">Clear slip</button>
+</div>
+</aside>
+<section class="pan" aria-labelledby="vh">
+<h2 id="vh">Best value here</h2>
+<p class="note">Prices that beat the bookmakers' own average fair chance.</p>
+<div class="vl" id="value"></div>
+</section>
+</div>
+</div>
+<footer>How it works: for every match we take each bookmaker's odds, remove their margin so the chances add up to 100%, and average them into a fair chance. "Value" means the best price available is higher than that fair chance suggests. Football scorelines use a Poisson model fitted to those chances. Predictions are estimates, not guarantees. 18+. Bet responsibly and never stake more than you can afford to lose.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=p=>(p*100).toFixed(p<.1?1:0)+'%';
+const fair=p=>p>0?(1/p).toFixed(2):'—';
+let store={};try{store=JSON.parse(localStorage.getItem('tk-v1')||'{}')}catch(e){}
+let sports=[],group=store.group||'Soccer',league=store.league||'',events=[],cur=null,slip=store.slip||[];
+if(store.stake)$('stake').value=store.stake;
+const save=()=>{try{localStorage.setItem('tk-v1',JSON.stringify({group,league,slip,stake:$('stake').value}))}catch(e){}};
+
+async function get(u){const r=await fetch(u);const j=await r.json().catch(()=>({error:'Bad response'}));if(!r.ok)throw new Error(j.error||r.status);return j}
+
+// ---------- football model: fit Poisson goal rates to market chances ----------
+const fact=[1];for(let i=1;i<=12;i++)fact[i]=fact[i-1]*i;
+const pois=(k,l)=>Math.exp(-l)*l**k/fact[k];
+function grid(lh,la){const g=[];for(let i=0;i<=10;i++){g[i]=[];for(let j=0;j<=10;j++)g[i][j]=pois(i,lh)*pois(j,la)}return g}
+function stats(g,line){let p1=0,pX=0,p2=0,ov=0,o15=0,o35=0,gg=0,best=[0,0,0];
+ for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const p=g[i][j];if(i>j)p1+=p;else if(i===j)pX+=p;else p2+=p;
+  if(i+j>line)ov+=p;if(i+j>1.5)o15+=p;if(i+j>3.5)o35+=p;if(i&&j)gg+=p;if(p>best[2])best=[i,j,p]}
+ return{p1,pX,p2,ov,o15,o35,gg,best}}
+function fit(pH,pA,pO,line){let b=[1.4,1.1,1e9];
+ for(let lh=.2;lh<=4;lh+=.05)for(let la=.2;la<=4;la+=.05){const s=stats(grid(lh,la),line);
+  const e=(s.p1-pH)**2+(s.p2-pA)**2+(pO==null?0:(s.ov-pO)**2);if(e<b[2])b=[lh,la,e]}
+ return b}
+
+// ---------- loading ----------
+async function loadSports(){
+ try{const d=await get('/api/sports');sports=d.sports;$('demo').hidden=!d.demo;
+  const groups=[...new Set(sports.map(s=>s.group))];
+  const order=['Soccer','Tennis','Basketball','Ice Hockey','American Football','Baseball','Cricket','Rugby League','Rugby Union','Mixed Martial Arts','Boxing'];
+  groups.sort((a,b)=>((order.indexOf(a)+1)||99)-((order.indexOf(b)+1)||99));
+  if(!groups.includes(group))group=groups[0];
+  $('tabs').innerHTML=groups.map(g=>`<button class="tab" role="tab" data-g="${esc(g)}" aria-selected="${g===group}">${esc(g==='Soccer'?'Football':g)}</button>`).join('');
+  fillLeagues();
+ }catch(e){$('stat').textContent='Could not load sports: '+e.message}
+}
+function fillLeagues(){
+ const ls=sports.filter(s=>s.group===group);
+ if(!ls.some(s=>s.key===league))league=ls[0]?.key||'';
+ $('league').innerHTML=ls.map(s=>`<option value="${esc(s.key)}"${s.key===league?' selected':''}>${esc(s.title)}</option>`).join('');
+ loadOdds();
+}
+async function loadOdds(quiet){
+ if(!league)return;
+ if(!quiet){$('list').innerHTML='<p class="empty">Loading matches…</p>';}
+ try{const d=await get('/api/odds?sport='+encodeURIComponent(league));
+  events=d.events.filter(e=>!e.completed).sort((a,b)=>(b.live-a.live)||a.start.localeCompare(b.start));
+  const t=new Date(d.updated);$('stat').textContent=`Updated ${t.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}`+(d.remaining?` · ${d.remaining} API requests left`:'');
+  if(!events.some(e=>e.id===cur))cur=events[0]?.id||null;
+  renderList();renderMain();renderValue();
+ }catch(e){$('list').innerHTML=`<p class="empty err">${esc(e.message)}</p>`;events=[];cur=null;renderMain();renderValue()}
+ save();
+}
+
+// ---------- rendering ----------
+const when=e=>{const d=new Date(e.start),today=new Date();
+ const day=d.toDateString()===today.toDateString()?'Today':d.toLocaleDateString([], {weekday:'short',day:'numeric',month:'short'});
+ return day+' '+d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})};
+const scoreTxt=e=>e.score?e.score.map(s=>s.score).join(' – '):'';
+const hasValue=e=>[...(e.h2h?.outcomes||[]),...(e.totals?.outcomes||[])].some(o=>o.edge>.02);
+function renderList(){
+ $('list').innerHTML=events.length?events.map(e=>{const o=e.h2h.outcomes;
+  return `<button class="ev" data-id="${esc(e.id)}" aria-pressed="${e.id===cur}">
+  <span class="tm">${e.live?`<span class="live">LIVE ${esc(scoreTxt(e))}</span>`:esc(when(e))}${hasValue(e)?'<span class="dot" title="Value price"></span>':''}</span>
+  <span>${esc(e.home)}</span><span class="pr">${fmt(o[0].prob)}</span>
+  <span>${esc(e.away)}</span><span class="pr">${fmt(o[o.length-1].prob)}</span></button>`}).join(''):'<p class="empty">No upcoming matches with odds in this league right now.</p>';
+}
+// option card: k unique key, name, prob, best odds, book
+function card(e,k,n,p,best,book){
+ const ev=best?p*best-1:null,on=slip.some(s=>s.id===e.id&&s.k===k);
+ return `<button class="op${on?' on':''}" data-k="${esc(k)}" data-n="${esc(n)}" data-p="${p}" data-od="${best||''}" data-book="${esc(book||'')}" aria-pressed="${on}">
+ <span class="n">${esc(n)}</span><span class="p">${fmt(p)}</span><span class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></span>
+ <span class="o">fair ${fair(p)}${best?` · best ${best.toFixed(2)} ${esc(book)}`:''}</span>${ev>.02?`<span class="val">+${Math.round(ev*100)}% value</span>`:''}</button>`}
+const group3=(t,cards)=>`<div><h3>${t}</h3><div class="opts">${cards.join('')}</div></div>`;
+
+function renderMain(){
+ const e=events.find(x=>x.id===cur);
+ if(!e){$('main').innerHTML='<p class="empty">Pick a match.</p>';return}
+ const o=e.h2h.outcomes,isSoc=e.sport.startsWith('soccer')&&o.length===3;
+ let html=`<div class="board"><div class="t">${esc(e.home)}</div><div class="mid">${e.live?esc(scoreTxt(e)):'v'}<small>${e.live?'Live now':esc(when(e))} · ${esc(e.league)} · ${e.h2h.books} bookmakers</small></div><div class="t">${esc(e.away)}</div></div>`;
+ const tot=e.totals,ov=tot?.outcomes.find(x=>x.name==='Over'),un=tot?.outcomes.find(x=>x.name==='Under');
+ if(isSoc){
+  const line=tot?.point??2.5,[lh,la]=fit(o[0].prob,o[2].prob,ov?ov.prob:null,line),g=grid(lh,la),s=stats(g,line),max=s.best[2];
+  let cells='';
+  for(let i=0;i<6;i++)for(let j=0;j<6;j++){let p=0;for(let a=i;a<=(i<5?i:10);a++)for(let b=j;b<=(j<5?j:10);b++)p+=g[a][b];
+   const k=Math.min(1,p/max);cells+=`<div class="cell${i===s.best[0]&&j===s.best[1]?' best':''}" style="background:color-mix(in srgb,var(--pitch) ${Math.round(k*92)}%,var(--bg));color:${k>.5?'#fff':'var(--ink)'}" title="${i}-${j}: ${fmt(p)}"><b>${i}-${j}</b>${fmt(p)}</div>`}
+  html+=`<div class="gridbox"><div class="ax"><span style="writing-mode:vertical-rl;transform:rotate(180deg)">${esc(e.home)} goals ↓</span></div><div><div class="axh">${[0,1,2,3,4,'5+'].map(v=>`<span>${v}</span>`).join('')}</div><div class="grid">${cells}</div></div></div>
+  <p class="cap">Expected goals ${lh.toFixed(2)} – ${la.toFixed(2)}. Most likely score ${esc(e.home)} ${s.best[0]}–${s.best[1]} ${esc(e.away)} (${fmt(s.best[2])}). Columns are ${esc(e.away)} goals.</p><div class="mk">`;
+  html+=group3('Match result',[card(e,'1',e.home+' win',o[0].prob,o[0].best,o[0].book),card(e,'X','Draw',o[1].prob,o[1].best,o[1].book),card(e,'2',e.away+' win',o[2].prob,o[2].best,o[2].book)]);
+  html+=group3('Double chance',[card(e,'1X','Home or draw',o[0].prob+o[1].prob),card(e,'12','Home or away',o[0].prob+o[2].prob),card(e,'X2','Draw or away',o[1].prob+o[2].prob)]);
+  const tc=[card(e,'O15','Over 1.5',s.o15)];
+  if(ov)tc.push(card(e,'O'+line,'Over '+line,ov.prob,ov.best,ov.book),card(e,'U'+line,'Under '+line,un.prob,un.best,un.book));
+  else tc.push(card(e,'O2.5','Over 2.5',s.ov),card(e,'U2.5','Under 2.5',1-s.ov));
+  tc.push(card(e,'O35','Over 3.5',s.o35));
+  html+=group3('Total goals',tc)+group3('Both teams to score',[card(e,'GG','Yes (GG)',s.gg),card(e,'NG','No (NG)',1-s.gg)])+'</div>';
+ }else{
+  html+='<div class="mk">'+group3('Winner',o.map((x,i)=>card(e,'W'+i,x.name==='Draw'?'Draw':x.name+' win',x.prob,x.best,x.book)));
+  if(ov)html+=group3(`Total ${e.sport.startsWith('tennis')?'games':'points'} (line ${tot.point})`,[card(e,'O'+tot.point,'Over '+tot.point,ov.prob,ov.best,ov.book),card(e,'U'+tot.point,'Under '+tot.point,un.prob,un.best,un.book)]);
+  const fav=o.reduce((a,b)=>b.prob>a.prob?b:a);
+  html+=`<p class="cap">Market favourite: ${esc(fav.name)} at ${fmt(fav.prob)}. Chances come from ${e.h2h.books} bookmakers with their margin removed.</p></div>`;
+ }
+ $('main').innerHTML=html;
+}
+function renderValue(){
+ const v=[];for(const e of events)for(const [m,mk] of [['h2h',e.h2h],['totals',e.totals]])if(mk)for(const o of mk.outcomes)if(o.edge>.02)v.push({e,o,m});
+ v.sort((a,b)=>b.o.edge-a.o.edge);
+ $('value').innerHTML=v.length?v.slice(0,8).map(({e,o,m})=>`<button class="vi" data-id="${esc(e.id)}"><span>${esc(m==='totals'?o.name+' '+e.totals.point:o.name)}<br><small>${esc(e.home)} v ${esc(e.away)} · ${esc(o.book)} ${o.best.toFixed(2)}</small></span><b>+${Math.round(o.edge*100)}%</b></button>`).join(''):'<p class="empty">No value prices in this league right now.</p>';
+}
+function renderSlip(){
+ $('cnt').textContent=slip.length+(slip.length===1?' pick':' picks');
+ $('picks').innerHTML=slip.length?slip.map((s,i)=>`<div class="pick"><strong>${esc(s.n)}</strong><span class="od">${s.od.toFixed(2)}</span><button class="x" data-rm="${i}" aria-label="Remove pick">✕</button><small>${esc(s.h)} v ${esc(s.a)} · ${fmt(s.p)}${s.book?' · '+esc(s.book):''}</small></div>`).join(''):'<p class="empty">Tap any market to add it. One pick per match.</p>';
+ const odds=slip.reduce((a,s)=>a*s.od,1),prob=slip.reduce((a,s)=>a*s.p,1),st=Math.max(0,+$('stake').value||0);
+ $('sum').innerHTML=slip.length?`<span>Total odds</span><span>${odds.toFixed(2)}</span><span>Chance all win</span><span>${fmt(prob)}</span><span>Potential return</span><span class="big">${Math.round(st*odds).toLocaleString()}</span>`:'';
+ $('gen').disabled=!slip.length;save();
+}
+
+// ---------- slip codes ----------
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const encode=()=>'TK-'+b64(JSON.stringify(slip.map(s=>[s.id,s.h,s.a,s.k,s.n,+s.od.toFixed(2),+s.p.toFixed(4),s.book||''])));
+function decode(c){const a=JSON.parse(decodeURIComponent(escape(atob(c.trim().replace(/^TK-/i,'').replace(/-/g,'+').replace(/_/g,'/')))));
+ if(!Array.isArray(a))throw 0;return a.map(x=>({id:String(x[0]),h:String(x[1]),a:String(x[2]),k:String(x[3]),n:String(x[4]),od:Math.max(1.01,+x[5]||1.01),p:Math.min(1,Math.max(0,+x[6]||0)),book:String(x[7]||'')}))}
+const flash=t=>{$('msg').textContent=t;clearTimeout(flash.t);flash.t=setTimeout(()=>$('msg').textContent='',3500)};
+async function copy(t,ok){try{await navigator.clipboard.writeText(t);flash(ok)}catch(e){flash('Copy blocked: select the text and copy it by hand.')}}
+
+// ---------- events ----------
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;group=b.dataset.g;
+ for(const t of $('tabs').children)t.setAttribute('aria-selected',t===b);fillLeagues()});
+$('league').addEventListener('change',e=>{league=e.target.value;loadOdds()});
+const pickEv=id=>{cur=id;renderList();renderMain();if(innerWidth<1150)$('main').scrollIntoView({behavior:'smooth'})};
+$('list').addEventListener('click',e=>{const b=e.target.closest('.ev');if(b)pickEv(b.dataset.id)});
+$('value').addEventListener('click',e=>{const b=e.target.closest('.vi');if(b)pickEv(b.dataset.id)});
+$('main').addEventListener('click',ev=>{const b=ev.target.closest('.op');if(!b)return;
+ const e=events.find(x=>x.id===cur),k=b.dataset.k,p=+b.dataset.p,i=slip.findIndex(s=>s.id===e.id);
+ if(i>-1&&slip[i].k===k)slip.splice(i,1);
+ else{const best=+b.dataset.od,book=b.dataset.book||'';
+  const pk={id:e.id,h:e.home,a:e.away,k,n:b.dataset.n,od:best||+(1/p).toFixed(2),p,book};if(i>-1)slip[i]=pk;else slip.push(pk)}
+ $('codebox').hidden=true;renderMain();renderSlip()});
+$('picks').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){slip.splice(+b.dataset.rm,1);$('codebox').hidden=true;renderSlip();renderMain()}});
+$('stake').addEventListener('input',renderSlip);
+$('clr').addEventListener('click',()=>{slip=[];$('codebox').hidden=true;renderSlip();renderMain()});
+$('gen').addEventListener('click',()=>{if(!slip.length)return;$('code').textContent=encode();$('codebox').hidden=false;flash('Code ready.')});
+$('cpc').addEventListener('click',()=>copy($('code').textContent,'Code copied.'));
+$('cpl').addEventListener('click',()=>copy(slip.map((s,i)=>`${i+1}. ${s.h} v ${s.a}: ${s.n} @ ${s.od.toFixed(2)}`).join('\n')+`\nTotal odds ${slip.reduce((a,s)=>a*s.od,1).toFixed(2)}`,'Picks list copied.'));
+$('ldb').addEventListener('click',()=>{try{slip=decode($('ld').value);$('ld').value='';$('codebox').hidden=true;renderSlip();renderMain();flash('Slip loaded: '+slip.length+' picks.')}catch(e){flash('That code could not be read.')}});
+
+renderSlip();loadSports();
+setInterval(()=>{if(!document.hidden)loadOdds(true)},5*60*1000); // refresh odds and live scores
+}
+</script>
+</body>
+</html>
