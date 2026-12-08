@@ -11,7 +11,7 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 if (existsSync(path.join(dir, '.env'))) for (const line of readFileSync(path.join(dir, '.env'), 'utf8').split('\n')) {
   const m = line.match(/^\s*([A-Z_]+)\s*=\s*(.*)\s*$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2];
 }
-const routes = { '/api/sports': (await import('./api/sports.js')).default, '/api/odds': (await import('./api/odds.js')).default };
+const routes = { '/api/sports': (await import('./api/sports.js')).default, '/api/odds': (await import('./api/odds.js')).default, '/api/extra': (await import('./api/extra.js')).default };
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
 http.createServer(async (req, res) => {

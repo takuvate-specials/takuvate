@@ -41,7 +41,7 @@ select,input{padding:9px 10px;border:1px solid var(--line);border-radius:8px;bac
 .board .t{font:800 clamp(18px,3vw,30px)/1.05 "Barlow Condensed",sans-serif;overflow-wrap:anywhere}
 .board .t:last-child{text-align:right}
 .board .mid{font:800 clamp(28px,4vw,42px)/1 "Barlow Condensed",sans-serif;color:var(--gold);text-align:center;white-space:nowrap}
-.board small{display:block;font:500 13px Barlow,sans-serif;opacity:.75;text-align:center;margin-top:4px}
+.board .info{grid-column:1/-1;font:500 13px Barlow,sans-serif;opacity:.8;text-align:center}
 .gridbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;margin-top:16px}
 .grid,.axh{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
 .axh{font-size:13px;color:var(--mut);text-align:center}
@@ -52,6 +52,8 @@ select,input{padding:9px 10px;border:1px solid var(--line);border-radius:8px;bac
 .cap{font-size:13px;color:var(--mut);margin:8px 0 0}
 .mk{margin-top:16px;display:grid;gap:14px}
 .mk h3{font-size:20px;margin:0 0 6px}
+.sec{font-size:26px;margin:14px 0 -4px;padding-top:14px;border-top:2px solid var(--line)}
+.op.est .p{color:var(--mut)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 .op{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
 .op:hover{border-color:var(--pitch)}
@@ -140,7 +142,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--m
 </section>
 </div>
 </div>
-<footer>How it works: for every match we take each bookmaker's odds, remove their margin so the chances add up to 100%, and average them into a fair chance. "Value" means the best price available is higher than that fair chance suggests. Football scorelines use a Poisson model fitted to those chances. Predictions are estimates, not guarantees. 18+. Bet responsibly and never stake more than you can afford to lose.</footer>
+<footer>How it works: for every match we take each bookmaker's odds, remove their margin so the chances add up to 100%, and average them into a fair chance. "Value" means the best price available is higher than that fair chance suggests. Football scorelines, early-minute, first-half and team-goal chances use a Poisson model fitted to those chances. Corners, cards, shots, throw-ins, fouls and offsides marked "estimate" use typical league averages, not team stats. Predictions are estimates, not guarantees. 18+. Bet responsibly and never stake more than you can afford to lose.</footer>
 
 <script>
 {
@@ -168,6 +170,30 @@ function fit(pH,pA,pO,line){let b=[1.4,1.1,1e9];
   const e=(s.p1-pH)**2+(s.p2-pA)**2+(pO==null?0:(s.ov-pO)**2);if(e<b[2])b=[lh,la,e]}
  return b}
 
+// early minutes: goals come a little slower at the start (about 85% of the average rate)
+function early(lh,la,t){const a=lh*t/90*.85,b=la*t/90*.85;let d=0,h=0;
+ for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const p=pois(i,a)*pois(j,b);if(i===j)d+=p;else if(i>j)h+=p}
+ return{draw:d,none:Math.exp(-(a+b)),home:h,away:1-d-h}}
+// match stats: negative binomial around typical top-league averages (about),
+// nudged by how many goals the market expects. Not team-specific.
+const STATS=[['Corners','C',10.0,1.35,.3],['Cards / bookings','K',4.3,1.4,0],['Total shots','S',24.5,1.2,.6],['Shots on target','T',8.5,1.25,.7],['Throw-ins','W',41,1.25,0],['Fouls','F',22.5,1.2,0],['Offsides','D',3.8,1.4,0]];
+function nbOver(m,phi,line){const r=m/(phi-1),q=m/(r+m);let p=(1-q)**r,c=p;
+ for(let k=1;k<=Math.floor(line);k++){p*=(k-1+r)/k*q;c+=p}return 1-c}
+let extra={};
+async function loadExtra(e){extra[e.id]={loading:true};renderMain();
+ try{extra[e.id]=await get(`/api/extra?sport=${encodeURIComponent(e.sport)}&event=${encodeURIComponent(e.id)}`)}
+ catch(err){extra[e.id]={error:err.message}}renderMain()}
+function extraHtml(e){const x=extra[e.id];
+ if(!x)return `<div><h3>Bookmaker odds: corners, cards, half-time</h3><button class="btn ghost" data-act="extra">Load bookmaker odds for this match</button><p class="note" style="margin-top:6px">Uses a few API requests, so it loads only when you tap.</p></div>`;
+ if(x.loading)return '<p class="empty">Loading bookmaker odds…</p>';
+ if(x.error)return `<p class="empty err">${esc(x.error)}</p>`;
+ const m=x.markets,out=[],lines=(t,code,arr)=>{if(arr?.length)out.push(group3(t+' (bookmakers)',arr.flatMap(l=>l.outcomes.map(o=>card(e,code+l.point+o.name[0],o.name+' '+l.point+' '+t.toLowerCase(),o.prob,o.best,o.book)))))};
+ lines('Corners','BC',m.corners);lines('Cards','BK',m.cards);
+ if(m.ht)out.push(group3('Half-time result (bookmakers)',m.ht.outcomes.map((o,i)=>card(e,'BH'+i,'HT '+(o.name==='Draw'?'draw':o.name+' win'),o.prob,o.best,o.book))));
+ lines('Goals 1st half','BG',m.htTotals);
+ if(m.dnb)out.push(group3('Draw no bet (bookmakers)',m.dnb.outcomes.map((o,i)=>card(e,'BD'+i,o.name+' (DNB)',o.prob,o.best,o.book))));
+ return out.length?out.join(''):'<p class="empty">No bookmaker has corners, cards or half-time odds for this match yet. Estimates are shown below.</p>'}
+
 // ---------- loading ----------
 async function loadSports(){
  try{const d=await get('/api/sports');sports=d.sports;$('demo').hidden=!d.demo;
@@ -179,8 +205,11 @@ async function loadSports(){
   fillLeagues();
  }catch(e){$('stat').textContent='Could not load sports: '+e.message}
 }
+// popular competitions first, then the rest A–Z
+const TOP=['soccer_epl','soccer_uefa_champs_league','soccer_spain_la_liga','soccer_italy_serie_a','soccer_germany_bundesliga','soccer_france_ligue_one','soccer_uefa_europa_league','soccer_efl_champ','soccer_africa_cup_of_nations','basketball_nba','basketball_euroleague','icehockey_nhl','americanfootball_nfl'];
+const rank=k=>{const i=TOP.indexOf(k);return i<0?99:i};
 function fillLeagues(){
- const ls=sports.filter(s=>s.group===group);
+ const ls=sports.filter(s=>s.group===group).sort((a,b)=>rank(a.key)-rank(b.key)||a.title.localeCompare(b.title));
  if(!ls.some(s=>s.key===league))league=ls[0]?.key||'';
  $('league').innerHTML=ls.map(s=>`<option value="${esc(s.key)}"${s.key===league?' selected':''}>${esc(s.title)}</option>`).join('');
  loadOdds();
@@ -211,18 +240,18 @@ function renderList(){
   <span>${esc(e.away)}</span><span class="pr">${fmt(o[o.length-1].prob)}</span></button>`}).join(''):'<p class="empty">No upcoming matches with odds in this league right now.</p>';
 }
 // option card: k unique key, name, prob, best odds, book
-function card(e,k,n,p,best,book){
+function card(e,k,n,p,best,book,est){
  const ev=best?p*best-1:null,on=slip.some(s=>s.id===e.id&&s.k===k);
- return `<button class="op${on?' on':''}" data-k="${esc(k)}" data-n="${esc(n)}" data-p="${p}" data-od="${best||''}" data-book="${esc(book||'')}" aria-pressed="${on}">
+ return `<button class="op${on?' on':''}${est?' est':''}" data-k="${esc(k)}" data-n="${esc(n+(est?' (est.)':''))}" data-p="${p}" data-od="${best||''}" data-book="${esc(book||'')}" aria-pressed="${on}">
  <span class="n">${esc(n)}</span><span class="p">${fmt(p)}</span><span class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></span>
- <span class="o">fair ${fair(p)}${best?` · best ${best.toFixed(2)} ${esc(book)}`:''}</span>${ev>.02?`<span class="val">+${Math.round(ev*100)}% value</span>`:''}</button>`}
+ <span class="o">${est?'estimate · ':''}fair ${fair(p)}${best?` · best ${best.toFixed(2)} ${esc(book)}`:''}</span>${ev>.02?`<span class="val">+${Math.round(ev*100)}% value</span>`:''}</button>`}
 const group3=(t,cards)=>`<div><h3>${t}</h3><div class="opts">${cards.join('')}</div></div>`;
 
 function renderMain(){
  const e=events.find(x=>x.id===cur);
  if(!e){$('main').innerHTML='<p class="empty">Pick a match.</p>';return}
  const o=e.h2h.outcomes,isSoc=e.sport.startsWith('soccer')&&o.length===3;
- let html=`<div class="board"><div class="t">${esc(e.home)}</div><div class="mid">${e.live?esc(scoreTxt(e)):'v'}<small>${e.live?'Live now':esc(when(e))} · ${esc(e.league)} · ${e.h2h.books} bookmakers</small></div><div class="t">${esc(e.away)}</div></div>`;
+ let html=`<div class="board"><div class="t">${esc(e.home)}</div><div class="mid">${e.live?esc(scoreTxt(e)):'v'}</div><div class="t">${esc(e.away)}</div><div class="info">${e.live?'Live now':esc(when(e))} · ${esc(e.league)} · ${e.h2h.books} bookmakers</div></div>`;
  const tot=e.totals,ov=tot?.outcomes.find(x=>x.name==='Over'),un=tot?.outcomes.find(x=>x.name==='Under');
  if(isSoc){
   const line=tot?.point??2.5,[lh,la]=fit(o[0].prob,o[2].prob,ov?ov.prob:null,line),g=grid(lh,la),s=stats(g,line),max=s.best[2];
@@ -237,7 +266,23 @@ function renderMain(){
   if(ov)tc.push(card(e,'O'+line,'Over '+line,ov.prob,ov.best,ov.book),card(e,'U'+line,'Under '+line,un.prob,un.best,un.book));
   else tc.push(card(e,'O2.5','Over 2.5',s.ov),card(e,'U2.5','Under 2.5',1-s.ov));
   tc.push(card(e,'O35','Over 3.5',s.o35));
-  html+=group3('Total goals',tc)+group3('Both teams to score',[card(e,'GG','Yes (GG)',s.gg),card(e,'NG','No (NG)',1-s.gg)])+'</div>';
+  html+=group3('Total goals',tc)+group3('Both teams to score',[card(e,'GG','Yes (GG)',s.gg),card(e,'NG','No (NG)',1-s.gg)]);
+  const ph=o[0].prob/(o[0].prob+o[2].prob);
+  html+=group3('Draw no bet',[card(e,'DNB1',e.home+' (DNB)',ph),card(e,'DNB2',e.away+' (DNB)',1-ph)]);
+  html+='<h2 class="sec">Early minutes</h2>'+[5,10,15].map(t=>{const r=early(lh,la,t);
+   return group3(`After ${t} minutes`,[card(e,'E'+t+'X',`Draw at ${t} min`,r.draw,0,'',1),card(e,'E'+t+'N',`No goal by ${t} min`,r.none,0,'',1),card(e,'E'+t+'1',`${e.home} leading at ${t} min`,r.home,0,'',1),card(e,'E'+t+'2',`${e.away} leading at ${t} min`,r.away,0,'',1)])}).join('');
+  const hg=grid(lh*.45,la*.45),hs=stats(hg,.5),hs15=stats(hg,1.5);
+  html+='<h2 class="sec">First half</h2>'+group3('Half-time result',[card(e,'H1','HT '+e.home+' win',hs.p1,0,'',1),card(e,'HX','HT draw',hs.pX,0,'',1),card(e,'H2','HT '+e.away+' win',hs.p2,0,'',1)])
+   +group3('Goals in 1st half',[card(e,'HO05','Over 0.5 (1st half)',hs.ov,0,'',1),card(e,'HO15','Over 1.5 (1st half)',hs15.ov,0,'',1),card(e,'HU15','Under 1.5 (1st half)',1-hs15.ov,0,'',1)]);
+  const tg=(l,n)=>[1-Math.exp(-l),1-Math.exp(-l)*(1+l)];const [h05,h15]=tg(lh),[a05,a15]=tg(la);
+  let wn1=0,wn2=0;for(let i=1;i<=10;i++){wn1+=g[i][0];wn2+=g[0][i]}
+  html+=group3('Team goals',[card(e,'TH05',e.home+' over 0.5',h05,0,'',1),card(e,'TH15',e.home+' over 1.5',h15,0,'',1),card(e,'TA05',e.away+' over 0.5',a05,0,'',1),card(e,'TA15',e.away+' over 1.5',a15,0,'',1),card(e,'WN1',e.home+' win to nil',wn1,0,'',1),card(e,'WN2',e.away+' win to nil',wn2,0,'',1)]);
+  html+='<h2 class="sec">Corners, cards and more</h2>'+extraHtml(e);
+  const have=extra[e.id]?.markets||{},skip={C:have.corners?.length,K:have.cards?.length};
+  html+=`<p class="note">Estimates below use typical top-league averages (about), adjusted for how many goals this match is expected to have. They don't know these teams' own stats, so treat them as rough.</p>`;
+  html+=STATS.filter(x=>!skip[x[1]]).map(([t,c,m0,phi,ex])=>{const m=m0*((lh+la)/2.7)**ex,base=Math.floor(m);
+   return group3(`${t} (estimate, average ${m.toFixed(1)})`,[base-.5,base+.5].flatMap(l=>{const po=nbOver(m,phi,l);return [card(e,c+l+'O',`Over ${l} ${t.toLowerCase()}`,po,0,'',1),card(e,c+l+'U',`Under ${l} ${t.toLowerCase()}`,1-po,0,'',1)]}))}).join('');
+  html+='</div>';
  }else{
   html+='<div class="mk">'+group3('Winner',o.map((x,i)=>card(e,'W'+i,x.name==='Draw'?'Draw':x.name+' win',x.prob,x.best,x.book)));
   if(ov)html+=group3(`Total ${e.sport.startsWith('tennis')?'games':'points'} (line ${tot.point})`,[card(e,'O'+tot.point,'Over '+tot.point,ov.prob,ov.best,ov.book),card(e,'U'+tot.point,'Under '+tot.point,un.prob,un.best,un.book)]);
@@ -274,7 +319,8 @@ $('league').addEventListener('change',e=>{league=e.target.value;loadOdds()});
 const pickEv=id=>{cur=id;renderList();renderMain();if(innerWidth<1150)$('main').scrollIntoView({behavior:'smooth'})};
 $('list').addEventListener('click',e=>{const b=e.target.closest('.ev');if(b)pickEv(b.dataset.id)});
 $('value').addEventListener('click',e=>{const b=e.target.closest('.vi');if(b)pickEv(b.dataset.id)});
-$('main').addEventListener('click',ev=>{const b=ev.target.closest('.op');if(!b)return;
+$('main').addEventListener('click',ev=>{if(ev.target.closest('[data-act=extra]')){const e=events.find(x=>x.id===cur);if(e)loadExtra(e);return}
+ const b=ev.target.closest('.op');if(!b)return;
  const e=events.find(x=>x.id===cur),k=b.dataset.k,p=+b.dataset.p,i=slip.findIndex(s=>s.id===e.id);
  if(i>-1&&slip[i].k===k)slip.splice(i,1);
  else{const best=+b.dataset.od,book=b.dataset.book||'';
