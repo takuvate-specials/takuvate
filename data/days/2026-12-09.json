@@ -1,0 +1,503 @@
+{
+ "date": "2026-12-09",
+ "matches": [
+  {
+   "id": "d227a4aed470de9d15141e0e5fd3191e",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Atlanta Hawks",
+   "away": "Boston Celtics",
+   "start": "2026-12-09T00:10:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "Atlanta Hawks",
+     "prob": 0.3619,
+     "best": 2.8
+    },
+    {
+     "name": "Boston Celtics",
+     "prob": 0.6381,
+     "best": 1.54
+    }
+   ],
+   "totals": {
+    "point": 217.5,
+    "over": 0.5008
+   },
+   "pred": {
+    "winner": "Boston Celtics",
+    "line": 217.5,
+    "goals": "Over",
+    "goalsProb": 0.501,
+    "winnerProb": 0.6381
+   },
+   "status": "pending"
+  },
+  {
+   "id": "c3b57d1696c9a70238a581ec77f73205",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Memphis Grizzlies",
+   "away": "San Antonio Spurs",
+   "start": "2026-12-09T02:40:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "Memphis Grizzlies",
+     "prob": 0.2372,
+     "best": 4.5
+    },
+    {
+     "name": "San Antonio Spurs",
+     "prob": 0.7628,
+     "best": 1.27
+    }
+   ],
+   "totals": {
+    "point": 217.5,
+    "over": 0.4977
+   },
+   "pred": {
+    "winner": "San Antonio Spurs",
+    "line": 217.5,
+    "goals": "Under",
+    "goalsProb": 0.502,
+    "winnerProb": 0.7628
+   },
+   "status": "pending"
+  },
+  {
+   "id": "8742d72bd33f03a724809542a766f7d4",
+   "sport": "soccer_uefa_champs_league",
+   "league": "UEFA Champions League",
+   "home": "Real Betis",
+   "away": "Como",
+   "start": "2026-12-09T17:45:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "Real Betis",
+     "prob": 0.3785,
+     "best": 2.64
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2513,
+     "best": 4
+    },
+    {
+     "name": "Como",
+     "prob": 0.3702,
+     "best": 2.72
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.4216
+   },
+   "pred": {
+    "winner": "Real Betis",
+    "line": 3.5,
+    "goals": "Under",
+    "goalsProb": 0.578,
+    "winnerProb": 0.3785,
+    "xg": [
+     1.65,
+     1.65
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.653,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "02ef18ded1d7ed2c53c83802f1b260a4",
+   "sport": "soccer_uefa_champs_league",
+   "league": "UEFA Champions League",
+   "home": "ŠK Slovan Bratislava",
+   "away": "Shakhtar Donetsk",
+   "start": "2026-12-09T17:45:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "ŠK Slovan Bratislava",
+     "prob": 0.1897,
+     "best": 5.5
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2326,
+     "best": 4.31
+    },
+    {
+     "name": "Shakhtar Donetsk",
+     "prob": 0.5777,
+     "best": 1.7
+    }
+   ],
+   "totals": {
+    "point": 2.5,
+    "over": 0.5775
+   },
+   "pred": {
+    "winner": "Shakhtar Donetsk",
+    "line": 2.5,
+    "goals": "Over",
+    "goalsProb": 0.578,
+    "winnerProb": 0.5777,
+    "xg": [
+     1.05,
+     1.95
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.558,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "90941f0ac4b961cf3e119d5dce65ccfa",
+   "sport": "soccer_uefa_champs_league",
+   "league": "UEFA Champions League",
+   "home": "Arsenal",
+   "away": "Real Madrid",
+   "start": "2026-12-09T20:00:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "Arsenal",
+     "prob": 0.4312,
+     "best": 2.3
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2448,
+     "best": 4.2
+    },
+    {
+     "name": "Real Madrid",
+     "prob": 0.324,
+     "best": 3.1
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.4018
+   },
+   "pred": {
+    "winner": "Arsenal",
+    "line": 3.5,
+    "goals": "Under",
+    "goalsProb": 0.598,
+    "winnerProb": 0.4312,
+    "xg": [
+     1.75,
+     1.5
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.642,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "30e99708798a975dc6d3c7ae8f72062f",
+   "sport": "soccer_uefa_champs_league",
+   "league": "UEFA Champions League",
+   "home": "PSV Eindhoven",
+   "away": "Atlético Madrid",
+   "start": "2026-12-09T20:00:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "PSV Eindhoven",
+     "prob": 0.2729,
+     "best": 3.8
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2368,
+     "best": 4.3
+    },
+    {
+     "name": "Atlético Madrid",
+     "prob": 0.4902,
+     "best": 2.01
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.4524
+   },
+   "pred": {
+    "winner": "Atlético Madrid",
+    "line": 3.5,
+    "goals": "Under",
+    "goalsProb": 0.548,
+    "winnerProb": 0.4902,
+    "xg": [
+     1.45,
+     2
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.662,
+    "score": [
+     1,
+     2
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "a0b196dc9126e2ff5b24e07f0b7cbad1",
+   "sport": "soccer_uefa_champs_league",
+   "league": "UEFA Champions League",
+   "home": "RC Lens",
+   "away": "Bodø/Glimt",
+   "start": "2026-12-09T20:00:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "RC Lens",
+     "prob": 0.3999,
+     "best": 2.54
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2454,
+     "best": 4
+    },
+    {
+     "name": "Bodø/Glimt",
+     "prob": 0.3546,
+     "best": 2.85
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.4707
+   },
+   "pred": {
+    "winner": "RC Lens",
+    "line": 3.5,
+    "goals": "Under",
+    "goalsProb": 0.529,
+    "winnerProb": 0.3999,
+    "xg": [
+     1.8,
+     1.7
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.682,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "035ff956c73ea2a9700fef5aaa880268",
+   "sport": "soccer_uefa_champs_league",
+   "league": "UEFA Champions League",
+   "home": "Borussia Dortmund",
+   "away": "Inter Milan",
+   "start": "2026-12-09T20:00:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "Borussia Dortmund",
+     "prob": 0.3807,
+     "best": 2.64
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2516,
+     "best": 4
+    },
+    {
+     "name": "Inter Milan",
+     "prob": 0.3678,
+     "best": 2.7
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.4637
+   },
+   "pred": {
+    "winner": "Borussia Dortmund",
+    "line": 3.5,
+    "goals": "Under",
+    "goalsProb": 0.536,
+    "winnerProb": 0.3807,
+    "xg": [
+     1.75,
+     1.75
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.683,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "1acb765b628f5ee04071df556d5fe842",
+   "sport": "soccer_uefa_champs_league",
+   "league": "UEFA Champions League",
+   "home": "LASK",
+   "away": "Fenerbahce",
+   "start": "2026-12-09T20:00:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "LASK",
+     "prob": 0.3372,
+     "best": 2.96
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2532,
+     "best": 3.95
+    },
+    {
+     "name": "Fenerbahce",
+     "prob": 0.4096,
+     "best": 2.42
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.4446
+   },
+   "pred": {
+    "winner": "Fenerbahce",
+    "line": 3.5,
+    "goals": "Under",
+    "goalsProb": 0.555,
+    "winnerProb": 0.4096,
+    "xg": [
+     1.6,
+     1.8
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.666,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "2de9daab886f1298c62e23c7439b5a81",
+   "sport": "soccer_uefa_champs_league",
+   "league": "UEFA Champions League",
+   "home": "VfB Stuttgart",
+   "away": "Lille",
+   "start": "2026-12-09T20:00:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "VfB Stuttgart",
+     "prob": 0.5015,
+     "best": 1.99
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2391,
+     "best": 4.2
+    },
+    {
+     "name": "Lille",
+     "prob": 0.2593,
+     "best": 3.98
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.4254
+   },
+   "pred": {
+    "winner": "VfB Stuttgart",
+    "line": 3.5,
+    "goals": "Under",
+    "goalsProb": 0.575,
+    "winnerProb": 0.5015,
+    "xg": [
+     1.95,
+     1.35
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.635,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "d4ac366d8f949adc772695474ea5487e",
+   "sport": "soccer_uefa_champs_league",
+   "league": "UEFA Champions League",
+   "home": "Liverpool",
+   "away": "Porto",
+   "start": "2026-12-09T20:00:00Z",
+   "saved": "2026-12-08T23:27:50.692Z",
+   "probs": [
+    {
+     "name": "Liverpool",
+     "prob": 0.6372,
+     "best": 1.55
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2033,
+     "best": 4.93
+    },
+    {
+     "name": "Porto",
+     "prob": 0.1595,
+     "best": 6.6
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.425
+   },
+   "pred": {
+    "winner": "Liverpool",
+    "line": 3.5,
+    "goals": "Under",
+    "goalsProb": 0.575,
+    "winnerProb": 0.6372,
+    "xg": [
+     2.25,
+     1.05
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.582,
+    "score": [
+     2,
+     1
+    ]
+   },
+   "status": "pending"
+  }
+ ]
+}
