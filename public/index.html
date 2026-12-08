@@ -11,6 +11,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f7f2,#0a120d);--ink:light-dark(#0f1a13,#e8f0ea);--mut:light-dark(#536357,#94a89a);--pan:light-dark(#fff,#121d16);--line:light-dark(#dbe3dc,#24332a);--pitch:#0d6e3d;--pitch2:#0a5a31;--acc:#ff5a36;--good:light-dark(#0d8a4a,#3ccf7e);--gold:#ffd84d}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em}
@@ -92,6 +93,35 @@ select,input{padding:9px 10px;border:1px solid var(--line);border-radius:8px;bac
 .empty{color:var(--mut);font-size:15px;padding:10px 0;margin:0}
 .err{color:var(--acc)}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.views{display:flex;gap:6px;flex-wrap:wrap}
+.views a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.4);white-space:nowrap}
+.views a[aria-current=page]{background:#fff;color:var(--pitch);border-color:#fff}
+.views a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.view{max-width:1100px;margin:0 auto;padding:22px max(3vw,16px) 40px;display:grid;gap:18px}
+.view h2{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
+.acca{background:var(--pan);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.acca .hd{background:var(--pitch);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.acca .hd b{font:800 22px "Barlow Condensed",sans-serif}
+.ap{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 12px;align-items:center;padding:10px 16px;border-bottom:1px dashed var(--line)}
+.ap small{color:var(--mut);font-size:13px;grid-column:1}
+.ap .od{font:800 20px "Barlow Condensed",sans-serif;white-space:nowrap}
+.ft{padding:14px 16px;display:grid;gap:10px}
+.chip{display:inline-block;font-size:12px;font-weight:600;border-radius:20px;padding:1px 9px;white-space:nowrap;background:var(--line);color:var(--ink)}
+.chip.won,.chip.ok{background:var(--good);color:#fff}
+.chip.lost,.chip.no{background:var(--acc);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile .num{font-size:34px;font-weight:800;line-height:1}
+.tile small{display:block;color:var(--mut);font-size:13px}
+.dnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dnav input{width:auto}
+.rm{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px}
+.rm .sc{font:800 22px/1.1 "Barlow Condensed",sans-serif}
+.rm .cs{display:flex;gap:6px;flex-wrap:wrap}
+.hist{display:grid;gap:6px}
+.hr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media(max-width:800px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--mut);font-size:13px}
 @media(max-width:1150px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.main{grid-column:1/-1;order:-1}.side{position:static}}
 @media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}.main{order:0}.list{max-height:none}.cell b{display:none}.cell{aspect-ratio:1.1;font-size:13px}}
@@ -99,12 +129,12 @@ footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--m
 </head>
 <body>
 <header class="top">
-<div class="brand"><h1>Taku<span>vate</span></h1><span class="stat" id="stat">Loading…</span></div>
+<div class="brand"><h1>Taku<span>vate</span></h1><nav class="views" aria-label="Pages"><a href="#matches" data-v="matches">Matches</a><a href="#acca" data-v="acca">Daily 20 odds</a><a href="#results" data-v="results">Results</a></nav><span class="stat" id="stat">Loading…</span></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Sports"></nav>
 </header>
 <div class="demo" id="demo" hidden>Demo mode: these matches are made up. Add your ODDS_API_KEY to show real fixtures and odds (see README).</div>
 
-<div class="wrap">
+<div class="wrap" id="vMatches">
 <section class="pan" aria-labelledby="lh">
 <h2 id="lh">Matches</h2>
 <label class="note" for="league">League or tournament</label>
@@ -142,6 +172,22 @@ footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--m
 </section>
 </div>
 </div>
+<section class="view" id="vAcca" hidden>
+<div><h2>Today's 20 odds</h2><p class="note" id="aSub">Published every morning at 6am (Nigeria time).</p></div>
+<div class="vgrid">
+<div id="acca"><p class="empty">Loading…</p></div>
+<div class="pan"><h3 style="font-size:22px;margin:0 0 4px">Past accumulators</h3><p class="note" id="aRec"></p><div class="hist" id="aHist"></div></div>
+</div>
+<p class="note">Picked automatically from the day's matches in the main leagues: one pick per match, mostly the likeliest sensible outcome, shuffled differently each day until the total odds reach about 20. Odds shown are the best price when it was published; your bookmaker's may differ. An accumulator this size usually loses: the "chance all win" figure is the honest estimate.</p>
+</section>
+<section class="view" id="vResults" hidden>
+<div><h2>Results check</h2><p class="note">How the site's saved predictions did once the matches finished.</p></div>
+<div class="dnav"><button class="btn ghost" id="dPrev" aria-label="Previous day">◀</button><input type="date" id="dPick" aria-label="Day"><button class="btn ghost" id="dNext" aria-label="Next day">▶</button><span class="note" id="dAll"></span></div>
+<div class="tiles" id="rTiles"></div>
+<div class="hist" id="rList" style="gap:10px"></div>
+<p class="note">Checked: predicted result, over/under goals, both teams to score and exact score (winner for other sports). Corners, cards, shots and throw-ins can't be checked yet: the data service gives final scores but not match stats.</p>
+</section>
+
 <footer>How it works: for every match we take each bookmaker's odds, remove their margin so the chances add up to 100%, and average them into a fair chance. "Value" means the best price available is higher than that fair chance suggests. Football scorelines, early-minute, first-half and team-goal chances use a Poisson model fitted to those chances. Corners, cards, shots, throw-ins, fouls and offsides marked "estimate" use typical league averages, not team stats. Predictions are estimates, not guarantees. 18+. Bet responsibly and never stake more than you can afford to lose.</footer>
 
 <script>
@@ -335,6 +381,61 @@ $('cpl').addEventListener('click',()=>copy(slip.map((s,i)=>`${i+1}. ${s.h} v ${s
 $('ldb').addEventListener('click',()=>{try{slip=decode($('ld').value);$('ld').value='';$('codebox').hidden=true;renderSlip();renderMain();flash('Slip loaded: '+slip.length+' picks.')}catch(e){flash('That code could not be read.')}});
 
 renderSlip();loadSports();
+// ---------- pages: matches / daily 20 odds / results ----------
+const watDate=t=>new Date(new Date(t).getTime()+3600e3).toISOString().slice(0,10);
+const hist=f=>get('/api/history?f='+f);
+let index=null;
+const loadIndex=async()=>{if(!index){try{index=await hist('index')}catch(e){index={days:[],accas:[]}}}return index};
+const chip=(r,txt)=>`<span class="chip ${r}">${esc(txt||r)}</span>`;
+const tm=t=>new Date(t).toLocaleString([], {weekday:'short',hour:'2-digit',minute:'2-digit'});
+async function showAcca(){
+ const d=watDate(Date.now());let a=null,msg='';
+ try{a=await hist('accas/'+d)}catch(e){msg=e.message}
+ const ix=await loadIndex();
+ if(!a&&ix.accas[0]){try{a=await hist('accas/'+ix.accas[0].date);msg=''}catch(e){}}
+ if(!a){$('acca').innerHTML=`<p class="empty">No accumulator published yet. ${esc(msg)} The first one appears after the next 6am run.</p>`}
+ else{
+  $('aSub').textContent=(a.date===d?'Today, ':'Latest, ')+new Date(a.date+'T12:00:00').toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'})+'. Published every morning at 6am (Nigeria time).';
+  $('acca').innerHTML=`<div class="acca"><div class="hd"><b>${a.picks.length} picks</b>${chip(a.status==='pending'?'':a.status,a.status==='pending'?'Pending':a.status==='won'?'Won':'Lost')}</div>
+  ${a.picks.map(p=>`<div class="ap"><strong>${esc(p.label)}</strong><span class="od">${(+p.odds).toFixed(2)}</span>${chip(p.result==='pending'?'':p.result,p.final?p.final.join('–'):p.result)}<small>${esc(p.home)} v ${esc(p.away)} · ${esc(p.league)} · ${esc(tm(p.start))} · ${fmt(p.prob)} chance</small></div>`).join('')}
+  <div class="ft"><div class="sum"><span>Total odds</span><span class="big">${(+a.totalOdds).toFixed(2)}</span><span>Chance all win</span><span>${fmt(a.chance)}</span><span>Return on ${(+$('stake').value||0).toLocaleString()}</span><span>${Math.round((+$('stake').value||0)*a.totalOdds).toLocaleString()}</span></div>
+  <div class="row"><button class="btn" id="aAdd">Add all to my slip</button><button class="btn ghost" id="aCopy">Copy picks list</button></div><p class="msg" id="aMsg"></p></div></div>`;
+  $('aAdd').onclick=()=>{for(const p of a.picks){const pk={id:p.id,h:p.home,a:p.away,k:'A'+p.type+p.outcome,n:p.label,od:+p.odds,p:+p.prob,book:''};const i=slip.findIndex(s=>s.id===p.id);if(i>-1)slip[i]=pk;else slip.push(pk)}
+   renderSlip();location.hash='matches';flash('Daily 20 odds added to your slip.')};
+  $('aCopy').onclick=async()=>{const t=a.picks.map((p,i)=>`${i+1}. ${p.home} v ${p.away}: ${p.label} @ ${(+p.odds).toFixed(2)}`).join('\n')+`\nTotal odds ${(+a.totalOdds).toFixed(2)}`;
+   try{await navigator.clipboard.writeText(t);$('aMsg').textContent='Picks list copied.'}catch(e){$('aMsg').textContent='Copy blocked: select and copy by hand.'}};
+ }
+ const done=ix.accas.filter(x=>x.status!=='pending');
+ $('aRec').textContent=done.length?`Won ${done.filter(x=>x.status==='won').length} of ${done.length} finished.`:'No finished accumulators yet.';
+ $('aHist').innerHTML=ix.accas.slice(0,30).map(x=>`<div class="hr"><span>${esc(new Date(x.date+'T12:00:00').toLocaleDateString([], {day:'numeric',month:'short'}))}</span><span>${x.won}/${x.picks} picks won · odds ${(+x.odds).toFixed(2)}</span>${chip(x.status==='pending'?'':x.status,x.status==='pending'?'Pending':x.status==='won'?'Won':'Lost')}</div>`).join('');
+}
+const LBL={result:'Result',goals:'Over/under',btts:'GG/NG',score:'Exact score'};
+const pct=([c,t])=>t?`${c}/${t}`:'—';
+async function showResults(d){
+ $('dPick').value=d;
+ const ix=await loadIndex(),all={};
+ for(const x of ix.days)for(const[k,v]of Object.entries(x.hits||{})){all[k]||=[0,0];all[k][0]+=v[0];all[k][1]+=v[1]}
+ $('dAll').textContent=all.result?.[1]?`All time: result ${Math.round(all.result[0]/all.result[1]*100)}% right over ${all.result[1]} matches`:'';
+ let day=null;try{day=await hist('days/'+d)}catch(e){}
+ if(!day){$('rTiles').innerHTML='';$('rList').innerHTML=`<p class="empty">No predictions were saved for this day.${ix.days.length?` Saved days run from ${esc(ix.days[ix.days.length-1].date)} to ${esc(ix.days[0].date)}.`:' Saving starts with the first daily run.'}</p>`;return}
+ const h={};for(const m of day.matches)if(m.hits)for(const[k,v]of Object.entries(m.hits)){h[k]||=[0,0];h[k][1]++;if(v)h[k][0]++}
+ $('rTiles').innerHTML=Object.keys(LBL).filter(k=>h[k]).map(k=>`<div class="tile"><small>${LBL[k]} right</small><span class="num">${pct(h[k])}</span><small>${Math.round(h[k][0]/h[k][1]*100)}%</small></div>`).join('')||'<p class="empty">No finished matches checked for this day yet.</p>';
+ $('rList').innerHTML=day.matches.map(m=>{const p=m.pred,x=m.hits||{},c=(k,t)=>m.status==='done'&&k in x?chip(x[k]?'ok':'no',(x[k]?'✓ ':'✗ ')+t):chip('',t);
+  const items=[c('result',p.winner==='Draw'?'Draw':p.winner+' win')];
+  if(p.goals)items.push(c('goals',`${p.goals} ${p.line}`));if(p.btts)items.push(c('btts',p.btts==='Yes'?'GG':'NG'));if(p.score)items.push(c('score',`Score ${p.score[0]}–${p.score[1]}`));
+  return `<div class="rm"><small class="note">${esc(m.league)} · ${esc(tm(m.start))}${m.status==='pending'?' · not checked yet':m.status==='void'?' · no result found':''}</small>
+  <span class="sc">${esc(m.home)} ${m.final?m.final.join(' – '):'v'} ${esc(m.away)}</span><div class="cs">${items.join('')}</div></div>`}).join('');
+}
+const shift=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
+$('dPrev').onclick=()=>showResults(shift($('dPick').value,-1));
+$('dNext').onclick=()=>showResults(shift($('dPick').value,1));
+$('dPick').onchange=e=>{if(e.target.value)showResults(e.target.value)};
+function route(){const v=['acca','results'].includes(location.hash.slice(1))?location.hash.slice(1):'matches';
+ $('vMatches').hidden=v!=='matches';$('vAcca').hidden=v!=='acca';$('vResults').hidden=v!=='results';$('tabs').hidden=v!=='matches';
+ for(const a of document.querySelectorAll('.views a'))a.toggleAttribute('aria-current',a.dataset.v===v),a.dataset.v===v&&a.setAttribute('aria-current','page');
+ if(v==='acca')showAcca();if(v==='results')showResults(watDate(Date.now()-864e5));}
+addEventListener('hashchange',route);route();
+
 setInterval(()=>{if(!document.hidden)loadOdds(true)},5*60*1000); // refresh odds and live scores
 }
 </script>

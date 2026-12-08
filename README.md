@@ -64,3 +64,29 @@ set `ODDS_API_KEY` in their settings).
 - `server.js`: local/self-hosted server
 
 Predictions are estimates, not guarantees. 18+. Gamble responsibly.
+
+## Daily 20 odds and results check
+
+`.github/workflows/daily.yml` runs `scripts/daily.mjs` on GitHub every day:
+
+- **06:00 Nigeria time:** saves predictions for the next 36 hours of matches, publishes
+  the day's ~20 odds accumulator, and checks finished matches.
+- **00:00 Nigeria time:** checks the evening's results only.
+
+It reads odds and scores through the live site (`/api/odds`, `/api/scores`), so it needs
+no key of its own, and saves everything to `data/` in this repository. The site reads
+that folder back through `/api/history`. Data-only commits don't trigger a Vercel rebuild
+(`vercel.json`).
+
+Optional repository variables (GitHub → Settings → Secrets and variables → Actions → Variables):
+
+| Variable | Default | What it does |
+|---|---|---|
+| `LEAGUES` | EPL, La Liga, Serie A, Bundesliga, Ligue 1, Champions League, NBA | Comma-separated Odds API sport keys to save and use for the acca |
+| `TAKUVATE_URL` | `https://takuvate.vercel.app` | Your site's address (change it if you add your own domain) |
+
+API use: about 4 requests per league each morning plus about 2 per league to check
+scores, so roughly 30–45 a day with the default leagues. The Odds API free plan
+(500 a month) is not enough for this plus normal browsing; use a paid plan or fewer leagues.
+
+To run it now instead of waiting: GitHub → Actions → "Daily predictions and 20 odds" → Run workflow.
