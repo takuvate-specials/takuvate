@@ -473,8 +473,12 @@ async function loadPool(){
 const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9. ]/g,' ').replace(/\s+/g,' ');
 const STOP=new Set(['fc','cf','sc','ac','afc','united','city','club','real','the','de','and','sporting','athletic','utd']);
 const toks=n=>norm(n).split(' ').filter(w=>w.length>2&&!STOP.has(w));
-function teamHit(line,name){const t=toks(name);if(!t.length)return norm(line).includes(norm(name))?1:0;
- const L=' '+norm(line)+' ';return t.filter(w=>L.includes(' '+w+' ')||L.includes(' '+w)).length/t.length}
+// common short names bookmakers use
+const ALIAS=[[/\bman u(td|nited)?\b/g,'manchester united'],[/\bman city\b/g,'manchester city'],[/\bspurs\b/g,'tottenham'],[/\bwolves\b/g,'wolverhampton'],[/\bpsg\b/g,'paris saint germain'],[/\bbarca\b/g,'barcelona'],[/\bbayern\b/g,'bayern munich'],[/\bdortmund\b/g,'borussia dortmund'],[/\bleverkusen\b/g,'bayer leverkusen'],[/\bnott?m? forest\b/g,'nottingham forest'],[/\binter\b/g,'inter milan'],[/\bac milan\b/g,'milan'],[/\batl(etico|\.)? madrid\b/g,'atletico madrid'],[/\bnewcastle\b/g,'newcastle united'],[/\bwest ham\b/g,'west ham united'],[/\bsheff(ield)? utd\b/g,'sheffield united']];
+const alias=t=>ALIAS.reduce((a,[r,v])=>a.replace(r,v),norm(t));
+function teamHit(line,name){const t=toks(name),N=alias(line);if(!t.length)return N.includes(norm(name))?1:0;
+ const L=' '+N+' ',lw=N.split(' ').filter(x=>x.length>=3&&!STOP.has(x));
+ return t.filter(w=>L.includes(' '+w)||lw.some(x=>w.startsWith(x))).length/t.length}
 function findEvent(line){let best=null,sc=0;
  for(const e of pool){const h=teamHit(line,e.home),a=teamHit(line,e.away),v=h&&a?h+a:Math.max(h,a)*.6;if(v>sc){sc=v;best=e}}
  return sc>=.6?best:null}
