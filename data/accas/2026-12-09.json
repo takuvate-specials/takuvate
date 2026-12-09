@@ -4,7 +4,7 @@
  "target": 20,
  "totalOdds": 24.01,
  "chance": 0.0393,
- "status": "pending",
+ "status": "lost",
  "picks": [
   {
    "type": "h2h",
@@ -37,7 +37,11 @@
    "home": "ŠK Slovan Bratislava",
    "away": "Shakhtar Donetsk",
    "start": "2026-12-09T17:45:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    0,
+    3
+   ]
   },
   {
    "type": "totals",
@@ -52,7 +56,11 @@
    "home": "Real Betis",
    "away": "Como",
    "start": "2026-12-09T17:45:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    0,
+    0
+   ]
   },
   {
    "type": "totals",
@@ -67,7 +75,11 @@
    "home": "Arsenal",
    "away": "Real Madrid",
    "start": "2026-12-09T20:00:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    2,
+    4
+   ]
   },
   {
    "type": "totals",
@@ -82,7 +94,11 @@
    "home": "Borussia Dortmund",
    "away": "Inter Milan",
    "start": "2026-12-09T20:00:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    2,
+    1
+   ]
   },
   {
    "type": "totals",
@@ -97,7 +113,11 @@
    "home": "VfB Stuttgart",
    "away": "Lille",
    "start": "2026-12-09T20:00:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    0,
+    1
+   ]
   }
  ]
 }
