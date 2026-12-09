@@ -122,6 +122,16 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .hist{display:grid;gap:6px}
 .hr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 @media(max-width:800px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px;align-items:start}
+textarea{font:16px/1.45 Barlow,sans-serif;width:100%;min-height:190px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.er{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.er small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.er .od{font:800 20px "Barlow Condensed",sans-serif;white-space:nowrap}
+.er select{grid-column:1/-1;font-size:15px}
+.chip.mid{background:var(--gold);color:#1a1a00}
+.lbl{font-size:13px;color:var(--mut);display:grid;gap:3px}
+@media(max-width:800px){.ed{grid-template-columns:minmax(0,1fr)}}
 footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--mut);font-size:13px}
 @media(max-width:1150px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.main{grid-column:1/-1;order:-1}.side{position:static}}
 @media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}.main{order:0}.list{max-height:none}.cell b{display:none}.cell{aspect-ratio:1.1;font-size:13px}}
@@ -129,7 +139,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--m
 </head>
 <body>
 <header class="top">
-<div class="brand"><h1>Taku<span>vate</span></h1><nav class="views" aria-label="Pages"><a href="#matches" data-v="matches">Matches</a><a href="#acca" data-v="acca">Daily 20 odds</a><a href="#results" data-v="results">Results</a></nav><span class="stat" id="stat">Loading…</span></div>
+<div class="brand"><h1>Taku<span>vate</span></h1><nav class="views" aria-label="Pages"><a href="#matches" data-v="matches">Matches</a><a href="#acca" data-v="acca">Daily 20 odds</a><a href="#results" data-v="results">Results</a><a href="#editor" data-v="editor">Slip editor</a></nav><span class="stat" id="stat">Loading…</span></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Sports"></nav>
 </header>
 <div class="demo" id="demo" hidden>Demo mode: these matches are made up. Add your ODDS_API_KEY to show real fixtures and odds (see README).</div>
@@ -186,6 +196,21 @@ footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--m
 <div class="tiles" id="rTiles"></div>
 <div class="hist" id="rList" style="gap:10px"></div>
 <p class="note">Checked: predicted result, over/under goals, both teams to score and exact score (winner for other sports). Corners, cards, shots and throw-ins can't be checked yet: the data service gives final scores but not match stats.</p>
+</section>
+
+<section class="view" id="vEditor" hidden>
+<div><h2>Slip editor</h2><p class="note">Paste any slip, from any bookmaker or a tipster, and see how likely each pick is. Swap weak picks, or let the editor rebuild the slip for a better chance at the odds you want. Then rebook it anywhere with "Copy picks list".</p></div>
+<div class="ed">
+<div class="pan" style="display:grid;gap:10px">
+<label class="lbl" for="edIn">Picks, one per line, or a TK- code</label>
+<textarea id="edIn" placeholder="Arsenal v Chelsea - Over 2.5 @1.85&#10;Real Madrid vs Getafe: 1 @1.30&#10;Inter - Lecce GG 1.95&#10;Lakers v Celtics - Celtics to win"></textarea>
+<div class="row"><button class="btn" id="edGo">Check picks</button><button class="btn ghost" id="edSlip">Use my slip</button></div>
+<label class="lbl" for="edT">Odds you want (optional)<input id="edT" type="number" min="1.1" step="0.1" placeholder="e.g. 10"></label>
+<div class="row"><button class="btn ghost" id="edSafe">Safest version</button><button class="btn ghost" id="edOpt">Best chance at these odds</button></div>
+<p class="note">Works with team names as any bookmaker writes them. Markets it understands: 1, X, 2, double chance, draw no bet, over/under goals, GG/NG, and winner or totals for basketball and other sports. Matches come from the main football leagues and the NBA.</p>
+</div>
+<div class="pan"><div id="edOut"><p class="empty">Paste a slip and tap "Check picks".</p></div></div>
+</div>
 </section>
 
 <footer>How it works: for every match we take each bookmaker's odds, remove their margin so the chances add up to 100%, and average them into a fair chance. "Value" means the best price available is higher than that fair chance suggests. Football scorelines, early-minute, first-half and team-goal chances use a Poisson model fitted to those chances. Corners, cards, shots, throw-ins, fouls and offsides marked "estimate" use typical league averages, not team stats. Predictions are estimates, not guarantees. 18+. Bet responsibly and never stake more than you can afford to lose.</footer>
@@ -430,10 +455,107 @@ const shift=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()
 $('dPrev').onclick=()=>showResults(shift($('dPick').value,-1));
 $('dNext').onclick=()=>showResults(shift($('dPick').value,1));
 $('dPick').onchange=e=>{if(e.target.value)showResults(e.target.value)};
-function route(){const v=['acca','results'].includes(location.hash.slice(1))?location.hash.slice(1):'matches';
- $('vMatches').hidden=v!=='matches';$('vAcca').hidden=v!=='acca';$('vResults').hidden=v!=='results';$('tabs').hidden=v!=='matches';
+function route(){const v=['acca','results','editor'].includes(location.hash.slice(1))?location.hash.slice(1):'matches';
+ $('vMatches').hidden=v!=='matches';$('vAcca').hidden=v!=='acca';$('vResults').hidden=v!=='results';$('vEditor').hidden=v!=='editor';$('tabs').hidden=v!=='matches';
  for(const a of document.querySelectorAll('.views a'))a.toggleAttribute('aria-current',a.dataset.v===v),a.dataset.v===v&&a.setAttribute('aria-current','page');
  if(v==='acca')showAcca();if(v==='results')showResults(watDate(Date.now()-864e5));}
+
+// ---------- slip editor ----------
+let pool=null,edRows=[];
+async function loadPool(){
+ if(pool)return pool;
+ const keys=TOP.filter(k=>sports.some(s=>s.key===k));const want=keys.length?keys:sports.slice(0,6).map(s=>s.key);
+ pool=[];let n=0;
+ for(const k of want){$('edOut').innerHTML=`<p class="empty">Loading matches ${++n}/${want.length}…</p>`;
+  try{pool.push(...(await get('/api/odds?sport='+k)).events.filter(e=>!e.completed))}catch(e){}}
+ return pool;
+}
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9. ]/g,' ').replace(/\s+/g,' ');
+const STOP=new Set(['fc','cf','sc','ac','afc','united','city','club','real','the','de','and','sporting','athletic','utd']);
+const toks=n=>norm(n).split(' ').filter(w=>w.length>2&&!STOP.has(w));
+function teamHit(line,name){const t=toks(name);if(!t.length)return norm(line).includes(norm(name))?1:0;
+ const L=' '+norm(line)+' ';return t.filter(w=>L.includes(' '+w+' ')||L.includes(' '+w)).length/t.length}
+function findEvent(line){let best=null,sc=0;
+ for(const e of pool){const h=teamHit(line,e.home),a=teamHit(line,e.away),v=h&&a?h+a:Math.max(h,a)*.6;if(v>sc){sc=v;best=e}}
+ return sc>=.6?best:null}
+// every option the editor can price for a match: key, label, chance, odds (best price or fair)
+function options(e){
+ const o=e.h2h.outcomes,tot=e.totals,ov=tot?.outcomes.find(x=>x.name==='Over'),un=tot?.outcomes.find(x=>x.name==='Under'),out=[];
+ const add=(k,n,p,od)=>out.push({k,n,p,od:od||+(1/p).toFixed(2),fairOnly:!od});
+ if(e.sport.startsWith('soccer')&&o.length===3){
+  const line=tot?.point??2.5,[lh,la]=fit(o[0].prob,o[2].prob,ov?ov.prob:null,line),g=grid(lh,la),ou=l=>stats(g,l).ov;
+  add('1',e.home+' win',o[0].prob,o[0].best);add('X','Draw',o[1].prob,o[1].best);add('2',e.away+' win',o[2].prob,o[2].best);
+  add('1X','Double chance 1X',o[0].prob+o[1].prob);add('X2','Double chance X2',o[1].prob+o[2].prob);add('12','Double chance 12',o[0].prob+o[2].prob);
+  const ph=o[0].prob/(o[0].prob+o[2].prob);add('DNB1',e.home+' draw no bet',ph);add('DNB2',e.away+' draw no bet',1-ph);
+  for(const l of [1.5,2.5,3.5]){const exact=tot?.point===l;add('O'+l,'Over '+l,exact?ov.prob:ou(l),exact?ov.best:0);add('U'+l,'Under '+l,exact?un.prob:1-ou(l),exact?un.best:0)}
+  const gg=stats(g,2.5).gg;add('GG','GG (both teams score)',gg);add('NG','NG (not both score)',1-gg);
+ }else{
+  o.forEach((x,i)=>add('W'+i,x.name==='Draw'?'Draw':x.name+' to win',x.prob,x.best));
+  if(ov){add('TO','Over '+tot.point,ov.prob,ov.best);add('TU','Under '+tot.point,un.prob,un.best)}
+ }
+ return out}
+function parsePick(line,e){
+ const L=' '+norm(line)+' ',soc=e.sport.startsWith('soccer');
+ const odM=line.match(/@\s*(\d+(?:[.,]\d+)?)/)||line.match(/(?:^|\s)(\d{1,3}[.,]\d{1,2})\s*$/);const od=odM?+odM[1].replace(',','.'):0;
+ let k=null;const m=L.match(/\b(over|under|o|u)\s?(\d(?:\.5)?)\b/);
+ if(m&&!/\b(1x|x2|12)\b/.test(L)){const n=(+m[2]%1?+m[2]:+m[2]+.5);k=soc?(m[1][0]==='o'?'O':'U')+n:(m[1][0]==='o'?'TO':'TU')}
+ else if(/\b(gg|btts yes|both teams to score yes|both teams to score)\b/.test(L)&&!/\bno\b/.test(L))k='GG';
+ else if(/\b(ng|btts no|both teams to score no)\b/.test(L))k='NG';
+ else if(/\b1x\b|home or draw/.test(L))k='1X';else if(/\bx2\b|draw or away/.test(L))k='X2';else if(/\b12\b|home or away/.test(L))k='12';
+ else if(/\bdnb\b|draw no bet/.test(L))k=teamHit(line.split(/dnb|draw no bet/i).pop(),e.away)>teamHit(line.split(/dnb|draw no bet/i).pop(),e.home)?'DNB2':'DNB1';
+ else if(/\b(draw|x)\b/.test(L.replace(/ v | vs /g,' ')))k=soc?'X':'W1';
+ else{const tail=line.split(/[:\-–|]/).pop();
+  const pk=/\b1\b/.test(' '+norm(tail)+' ')?0:/\b2\b/.test(' '+norm(tail)+' ')?2:teamHit(tail,e.home)>teamHit(tail,e.away)?0:teamHit(tail,e.away)>0?2:-1;
+  if(pk>=0)k=soc?(pk?'2':'1'):'W'+(pk?e.h2h.outcomes.length-1:0)}
+ return{k,od}}
+async function analyse(){
+ const raw=$('edIn').value.trim();if(!raw){$('edOut').innerHTML='<p class="empty">Paste some picks first.</p>';return}
+ let lines;
+ if(/^TK-/i.test(raw)){try{lines=decode(raw).map(s=>({text:`${s.h} v ${s.a} - ${s.n} @${s.od}`}))}catch(e){$('edOut').innerHTML='<p class="empty err">That TK code could not be read.</p>';return}}
+ else lines=raw.split(/\n+/).map(t=>({text:t.trim()})).filter(x=>x.text);
+ await loadPool();
+ edRows=lines.map(({text})=>{const e=findEvent(text);if(!e)return{text,e:null};
+  const opts=options(e),{k,od}=parsePick(text,e),cur=opts.find(x=>x.k===k);
+  return{text,e,opts,sel:cur?cur.k:null,enteredOd:od}});
+ renderEd()}
+const rate=p=>p>=.65?['ok','Strong']:p>=.5?['mid','Fair']:['no','Risky'];
+function edOdds(r){const o=r.opts?.find(x=>x.k===r.sel);return o?(r.enteredOd&&r.sel===r.orig?r.enteredOd:o.od):r.enteredOd||1}
+function renderEd(){
+ if(!edRows.length){$('edOut').innerHTML='<p class="empty">Nothing to check.</p>';return}
+ let tot=1,pr=1,known=0;
+ const rows=edRows.map((r,i)=>{
+  if(!r.e)return `<div class="er"><strong>${esc(r.text)}</strong><span></span><button class="x" data-rm="${i}" aria-label="Remove">✕</button><small>Match not found in today's main leagues. Kept out of the totals.</small></div>`;
+  r.orig??=r.sel;
+  const o=r.opts.find(x=>x.k===r.sel);
+  if(!o)return `<div class="er"><strong>${esc(r.e.home)} v ${esc(r.e.away)}</strong><span></span><button class="x" data-rm="${i}" aria-label="Remove">✕</button><small>Couldn't read the market in "${esc(r.text)}". Choose one:</small>${sel(r,i)}</div>`;
+  const od=edOdds(r),[c,t]=rate(o.p),ev=o.p*od-1;tot*=od;pr*=o.p;known++;
+  return `<div class="er"><strong>${esc(o.n)}</strong><span class="od">${od.toFixed(2)}</span><button class="x" data-rm="${i}" aria-label="Remove">✕</button>
+  <small>${esc(r.e.home)} v ${esc(r.e.away)} · ${esc(r.e.league)} · ${fmt(o.p)} chance ${chip(c,t)}${ev>.03?' '+chip('ok','+'+Math.round(ev*100)+'% value'):ev<-.12?' '+chip('no','poor price'):''}${r.sel!==r.orig?' '+chip('mid','changed'):''}</small>${sel(r,i)}</div>`}).join('');
+ $('edOut').innerHTML=`<div class="sum" style="margin-bottom:6px"><span>Matched</span><span>${known} of ${edRows.length} picks</span><span>Total odds</span><span class="big">${tot.toFixed(2)}</span><span>Chance all win</span><span>${fmt(pr)}</span></div>${rows}
+ <div class="row" style="margin-top:12px"><button class="btn" id="edToSlip">Send to my slip</button><button class="btn ghost" id="edCopy">Copy picks list</button></div><p class="msg" id="edMsg"></p>`;
+ $('edToSlip').onclick=()=>{slip=edRows.filter(r=>r.e&&r.sel).map(r=>{const o=r.opts.find(x=>x.k===r.sel);return{id:r.e.id,h:r.e.home,a:r.e.away,k:'E'+o.k,n:o.n,od:edOdds(r),p:o.p,book:''}});renderSlip();location.hash='matches';flash('Edited slip loaded. Tap Generate code to share it.')};
+ $('edCopy').onclick=async()=>{const t=edRows.filter(r=>r.e&&r.sel).map((r,i)=>{const o=r.opts.find(x=>x.k===r.sel);return`${i+1}. ${r.e.home} v ${r.e.away}: ${o.n} @ ${edOdds(r).toFixed(2)}`}).join('\n')+`\nTotal odds ${tot.toFixed(2)}`;
+  try{await navigator.clipboard.writeText(t);$('edMsg').textContent='Copied. Paste it into any bookmaker to rebook.'}catch(e){$('edMsg').textContent='Copy blocked: select and copy by hand.'}};
+}
+const sel=(r,i)=>`<select data-i="${i}" aria-label="Swap pick">${r.sel?'':'<option value="">Choose a market…</option>'}${[...r.opts].sort((a,b)=>b.p-a.p).map(o=>`<option value="${esc(o.k)}"${o.k===r.sel?' selected':''}>${esc(o.n)}: ${fmt(o.p)} · ${o.od.toFixed(2)}${o.fairOnly?' fair':''}</option>`).join('')}</select>`;
+// rebuild: start from each match's safest option (odds at least 1.15), then step up the
+// pick that gives the most odds for the least lost chance until the target is reached
+function optimise(target){
+ const rs=edRows.filter(r=>r.e);if(!rs.length){$('edOut').innerHTML='<p class="empty">Check some picks first.</p>';return}
+ const ladders=rs.map(r=>r.opts.filter(o=>o.od>=1.15).sort((a,b)=>b.p-a.p));
+ const idx=ladders.map(()=>0),odds=()=>rs.reduce((a,r,i)=>a*(ladders[i][idx[i]]?.od||1),1);
+ while(target&&odds()<target){let best=-1,score=-1;
+  ladders.forEach((L,i)=>{const a=L[idx[i]],b=L.slice(idx[i]+1).find(x=>x.od>a.od);if(!b)return;
+   const s=Math.log(b.od/a.od)/Math.max(1e-6,Math.log(a.p/b.p));if(s>score){score=s;best=i}});
+  if(best<0)break;const L=ladders[best],a=L[idx[best]];idx[best]=L.findIndex((x,j)=>j>idx[best]&&x.od>a.od)}
+ rs.forEach((r,i)=>{if(ladders[i][idx[i]])r.sel=ladders[i][idx[i]].k});renderEd();
+ if(target&&odds()<target)$('edMsg').textContent=`Couldn't reach ${target} with these matches; this is the closest with the best chance.`}
+$('edGo').onclick=analyse;
+$('edSlip').onclick=()=>{$('edIn').value=slip.map(s=>`${s.h} v ${s.a} - ${s.n} @${s.od}`).join('\n');analyse()};
+$('edSafe').onclick=()=>optimise(0);
+$('edOpt').onclick=()=>{const cur=edRows.filter(r=>r.e&&r.sel).reduce((a,r)=>a*edOdds(r),1);optimise(+$('edT').value||+cur.toFixed(2))};
+$('edOut').addEventListener('change',ev=>{const s=ev.target.closest('select[data-i]');if(s){edRows[+s.dataset.i].sel=s.value||null;renderEd()}});
+$('edOut').addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(b){edRows.splice(+b.dataset.rm,1);renderEd()}});
 addEventListener('hashchange',route);route();
 
 setInterval(()=>{if(!document.hidden)loadOdds(true)},5*60*1000); // refresh odds and live scores
