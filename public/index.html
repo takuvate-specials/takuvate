@@ -139,6 +139,13 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .ad{max-width:1360px;margin:14px auto 0;padding:0 max(3vw,16px);text-align:center}
 .ad small{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
 .ad img{max-width:100%;height:auto;border-radius:8px;display:inline-block}
+.drop{border:2px dashed var(--pitch);border-radius:10px;padding:14px;text-align:center;display:grid;gap:6px;cursor:pointer;background:color-mix(in srgb,var(--pitch) 6%,transparent)}
+.drop.over{background:color-mix(in srgb,var(--pitch) 18%,transparent)}
+.drop strong{font-size:16px}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--pitch);transition:width .2s}
 footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--mut);font-size:13px}
 @media(max-width:1150px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.main{grid-column:1/-1;order:-1}.side{position:static}}
 @media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}.main{order:0}.list{max-height:none}.cell b{display:none}.cell{aspect-ratio:1.1;font-size:13px}}
@@ -211,7 +218,9 @@ footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--m
 <div><h2>Slip editor</h2><p class="note">Paste any slip, from any bookmaker or a tipster, and see how likely each pick is. Swap weak picks, or let the editor rebuild the slip for a better chance at the odds you want. Then rebook it anywhere with "Copy picks list".</p></div>
 <div class="ed">
 <div class="pan" style="display:grid;gap:10px">
-<label class="lbl" for="edIn">Picks, one per line, or a TK- code</label>
+<label class="drop" id="shotDrop"><strong>Upload a screenshot of your slip</strong><span class="note">SportyBet or any bookmaker: load your booking code there, screenshot the bet slip, and drop it here. You can also paste an image.</span><input type="file" id="shotIn" accept="image/*"></label>
+<div id="shotProg" hidden><div class="prog"><i id="shotBar"></i></div><p class="note" id="shotMsg"></p><details id="shotRawBox" hidden><summary>What the reader saw</summary><pre id="shotRaw" style="font-size:13px;white-space:pre-wrap;margin:0"></pre></details></div>
+<label class="lbl" for="edIn">Or type picks, one per line, or a TK- code</label>
 <textarea id="edIn" placeholder="Arsenal v Chelsea - Over 2.5 @1.85&#10;Real Madrid vs Getafe: 1 @1.30&#10;Inter - Lecce GG 1.95&#10;Lakers v Celtics - Celtics to win"></textarea>
 <div class="row"><button class="btn" id="edGo">Check picks</button><button class="btn ghost" id="edSlip">Use my slip</button></div>
 <label class="lbl" for="edT">Odds you want (optional)<input id="edT" type="number" min="1.1" step="0.1" placeholder="e.g. 10"></label>
@@ -592,6 +601,74 @@ async function loadCfg(){
   try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
 }
 loadCfg();
+
+// ---------- screenshot reader: OCR a bet slip image into picks ----------
+let ocrWorker=null;
+const loadScript=src=>new Promise((ok,no)=>{if(window.Tesseract)return ok();const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=()=>no(new Error('Could not load the reader'));document.head.appendChild(sc)});
+const shotStatus=(t,pc)=>{$('shotProg').hidden=false;$('shotMsg').textContent=t;if(pc!=null)$('shotBar').style.width=Math.round(pc*100)+'%'};
+async function getOcr(){
+ if(ocrWorker)return ocrWorker;
+ shotStatus('Loading the reader (about 7 MB, only the first time)…',.02);
+ await loadScript('/vendor/tesseract/tesseract.min.js');
+ ocrWorker=await Tesseract.createWorker('eng',1,{workerPath:'/vendor/tesseract/worker.min.js',corePath:'/vendor/tesseract/core',langPath:'/vendor/tesseract/lang',
+  logger:m=>{if(m.status==='recognizing text')shotStatus('Reading your slip…',.5+m.progress*.5);else if(m.progress!=null)shotStatus('Loading the reader…',m.progress*.5)}});
+ return ocrWorker}
+// scale up, greyscale, boost contrast, and flip dark-mode screenshots to dark-on-light
+function prep(img){
+ const k=Math.min(3,Math.max(1,1600/img.width)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;
+ const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height),a=d.data;let sum=0;
+ for(let i=0;i<a.length;i+=4){const g=.299*a[i]+.587*a[i+1]+.114*a[i+2];a[i]=a[i+1]=a[i+2]=g;sum+=g}
+ const inv=sum/(a.length/4)<110;
+ for(let i=0;i<a.length;i+=4){let g=a[i];if(inv)g=255-g;g=Math.max(0,Math.min(255,(g-128)*1.5+128));a[i]=a[i+1]=a[i+2]=g}
+ x.putImageData(d,0,0);return c}
+// turn the slip's text into "Home v Away - pick @odds" lines for the editor
+function slipFromText(text){
+ const L=text.split(/\n/).map(t=>t.replace(/[|©®]/g,' ').replace(/\s+/g,' ').trim()).filter(t=>t.length>1);
+ const isMatch=t=>/[a-z]{3}.*\s(vs?\.?|-|–)\s.*[a-z]{3}/i.test(t)&&!/^(total|stake|potential|odds|bonus)/i.test(t);
+ const oddsIn=t=>(t.match(/(?:^|\s)(\d{1,3}[.,]\d{2})(?=\s|$)/g)||[]).map(x=>+x.trim().replace(',','.')).filter(x=>x>=1.01&&x<=500);
+ const out=[],PICK=/\b(home|away|draw|over|under|yes|no|gg|ng|1x|x2)\b|(^|\s)[12x](\s|$)/i;
+ const first=L.findIndex(isMatch),last=L.length-1-[...L].reverse().findIndex(isMatch);
+ // layout: are there pick words before the first match name, or only after the last one?
+ const before=L.slice(Math.max(0,first-3),first).some(t=>PICK.test(t)||oddsIn(t).length),after=L.slice(last+1,last+4).some(t=>PICK.test(t)&&!/^(total|stake|potential)/i.test(t));
+ // best clue: between two matches, odds at the top of the gap belong to the match below (pick above it)
+ const second=L.findIndex((t,i)=>i>first&&isMatch(t)),gap=second>first?L.slice(first+1,second):[];
+ const above=gap.length?(oddsIn(gap[0]).length>0||!oddsIn(gap[gap.length-1]).length):(before||!after);
+ L.forEach((t,i)=>{if(!isMatch(t))return;
+  // each pick's details sit either above its match name (SportyBet style) or below it
+  const win=[];
+  if(above){for(let j=i-1;j>=Math.max(0,i-4)&&!isMatch(L[j]);j--)win.unshift(L[j])}
+  else{for(let j=i+1;j<=Math.min(L.length-1,i+4)&&!isMatch(L[j]);j++)win.push(L[j])}
+  const all=[t,...win].join(' '),low=all.toLowerCase();
+  const od=oddsIn(t)[0]||win.map(oddsIn).flat()[0]||0;
+  let pick='';const ou=low.match(/\b(over|under)\s*(\d+(?:[.,]5)?)/);
+  if(ou)pick=ou[1]+' '+ou[2].replace(',','.');
+  else if(/\b(home or draw|1x)\b/.test(low))pick='1X';else if(/\b(draw or away|x2)\b/.test(low))pick='X2';else if(/\bhome or away\b/.test(low)||/(^|\s)12(\s|$)/.test(low))pick='12';
+  else if(/\b(yes|no)\b/.test(low))pick=/\byes\b/.test(low)?'GG':'NG'; // a plain Yes/No on a slip is almost always GG/NG
+  else if(/(both teams|btts|gg\/ng)/.test(low))pick=/\bno\b/.test(low)?'NG':'GG';
+  else if(/\bhome\b/.test(low))pick='1';else if(/\baway\b/.test(low))pick='2';else if(/\bdraw\b/.test(low))pick='X';
+  const m=t.replace(/(?:^|\s)\d{1,3}[.,]\d{2}(?=\s|$)/g,' ').replace(/^\W+|\W+$/g,'').replace(/\s(vs?\.?|–)\s/i,' v ');
+  out.push(`${m} - ${pick||'?'}${od?' @'+od.toFixed(2):''}`)});
+ return out}
+async function readShot(file){
+ if(!file||!/^image\//.test(file.type)){shotStatus('That file is not an image.');return}
+ shotStatus('Opening your picture…',.01);
+ try{
+  const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Could not open the image'));i.src=URL.createObjectURL(file)});
+  const w=await getOcr();shotStatus('Reading your slip…',.5);
+  const {data}=await w.recognize(prep(img));
+  $('shotRaw').textContent=data.text;$('shotRawBox').hidden=false;
+  const lines=slipFromText(data.text);
+  if(!lines.length){shotStatus("Couldn't find any matches in that picture. Try a sharper screenshot of just the bet slip, or type the picks.",1);return}
+  $('edIn').value=lines.join('\n');
+  shotStatus(`Found ${lines.length} pick${lines.length>1?'s':''}. Check the list below matches your slip; fix any line, then the editor does the rest.`,1);
+  analyse();
+ }catch(e){shotStatus('Something went wrong reading the picture: '+e.message)}}
+$('shotIn').addEventListener('change',e=>{readShot(e.target.files[0]);e.target.value=''});
+const dz=$('shotDrop');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');readShot(e.dataTransfer.files[0])});
+document.addEventListener('paste',e=>{if($('vEditor').hidden)return;const f=[...(e.clipboardData?.files||[])].find(x=>/^image\//.test(x.type));if(f){e.preventDefault();readShot(f)}});
 addEventListener('hashchange',route);route();
 
 setInterval(()=>{if(!document.hidden)loadOdds(true)},5*60*1000); // refresh odds and live scores
