@@ -1,0 +1,15 @@
+{
+  "_help": "Affiliate links and ads. Leave a url empty to hide that button or slot.",
+  "bookmakers": [
+    { "name": "SportyBet", "url": "" },
+    { "name": "Bet9ja", "url": "" },
+    { "name": "1xBet", "url": "" },
+    { "name": "BetKing", "url": "" },
+    { "name": "MSport", "url": "" }
+  ],
+  "ads": {
+    "adsenseClient": "",
+    "adsenseSlot": "",
+    "banner": { "image": "", "link": "", "alt": "" }
+  }
+}

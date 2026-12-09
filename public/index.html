@@ -132,6 +132,13 @@ textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .chip.mid{background:var(--gold);color:#1a1a00}
 .lbl{font-size:13px;color:var(--mut);display:grid;gap:3px}
 @media(max-width:800px){.ed{grid-template-columns:minmax(0,1fr)}}
+.book{display:grid;gap:6px}
+.book .bk{display:flex;gap:6px;flex-wrap:wrap}
+.book a{flex:1 1 auto;text-align:center;text-decoration:none;font-weight:600;font-size:15px;padding:9px 12px;border-radius:10px;background:var(--gold);color:#1a1a00;min-height:40px;white-space:nowrap}
+.book a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ad{max-width:1360px;margin:14px auto 0;padding:0 max(3vw,16px);text-align:center}
+.ad small{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+.ad img{max-width:100%;height:auto;border-radius:8px;display:inline-block}
 footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--mut);font-size:13px}
 @media(max-width:1150px){.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.main{grid-column:1/-1;order:-1}.side{position:static}}
 @media(max-width:700px){.wrap{grid-template-columns:minmax(0,1fr)}.main{order:0}.list{max-height:none}.cell b{display:none}.cell{aspect-ratio:1.1;font-size:13px}}
@@ -142,6 +149,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--m
 <div class="brand"><h1>Taku<span>vate</span></h1><nav class="views" aria-label="Pages"><a href="#matches" data-v="matches">Matches</a><a href="#acca" data-v="acca">Daily 20 odds</a><a href="#results" data-v="results">Results</a><a href="#editor" data-v="editor">Slip editor</a></nav><span class="stat" id="stat">Loading…</span></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Sports"></nav>
 </header>
+<div class="ad" id="adTop" hidden></div>
 <div class="demo" id="demo" hidden>Demo mode: these matches are made up. Add your ODDS_API_KEY to show real fixtures and odds (see README).</div>
 
 <div class="wrap" id="vMatches">
@@ -168,6 +176,7 @@ footer{max-width:1360px;margin:0 auto;padding:0 max(3vw,16px) 40px;color:var(--m
 <div class="row" style="margin-top:8px"><button class="btn ghost" id="cpc">Copy code</button><button class="btn ghost" id="cpl">Copy picks list</button></div>
 </div>
 <p class="msg" id="msg"></p>
+<div class="book" data-book hidden></div>
 <details><summary>Load a code</summary>
 <div class="row"><input id="ld" placeholder="Paste code, e.g. TK-…" aria-label="Code to load"><button class="btn" id="ldb">Load</button></div>
 </details>
@@ -424,7 +433,7 @@ async function showAcca(){
   $('acca').innerHTML=`<div class="acca"><div class="hd"><b>${a.picks.length} picks</b>${chip(a.status==='pending'?'':a.status,a.status==='pending'?'Pending':a.status==='won'?'Won':'Lost')}</div>
   ${a.picks.map(p=>`<div class="ap"><strong>${esc(p.label)}</strong><span class="od">${(+p.odds).toFixed(2)}</span>${chip(p.result==='pending'?'':p.result,p.final?p.final.join('–'):p.result)}<small>${esc(p.home)} v ${esc(p.away)} · ${esc(p.league)} · ${esc(tm(p.start))} · ${fmt(p.prob)} chance</small></div>`).join('')}
   <div class="ft"><div class="sum"><span>Total odds</span><span class="big">${(+a.totalOdds).toFixed(2)}</span><span>Chance all win</span><span>${fmt(a.chance)}</span><span>Return on ${(+$('stake').value||0).toLocaleString()}</span><span>${Math.round((+$('stake').value||0)*a.totalOdds).toLocaleString()}</span></div>
-  <div class="row"><button class="btn" id="aAdd">Add all to my slip</button><button class="btn ghost" id="aCopy">Copy picks list</button></div><p class="msg" id="aMsg"></p></div></div>`;
+  <div class="row"><button class="btn" id="aAdd">Add all to my slip</button><button class="btn ghost" id="aCopy">Copy picks list</button></div><p class="msg" id="aMsg"></p><div class="book" data-book hidden></div></div></div>`;fillBook();
   $('aAdd').onclick=()=>{for(const p of a.picks){const pk={id:p.id,h:p.home,a:p.away,k:'A'+p.type+p.outcome,n:p.label,od:+p.odds,p:+p.prob,book:''};const i=slip.findIndex(s=>s.id===p.id);if(i>-1)slip[i]=pk;else slip.push(pk)}
    renderSlip();location.hash='matches';flash('Daily 20 odds added to your slip.')};
   $('aCopy').onclick=async()=>{const t=a.picks.map((p,i)=>`${i+1}. ${p.home} v ${p.away}: ${p.label} @ ${(+p.odds).toFixed(2)}`).join('\n')+`\nTotal odds ${(+a.totalOdds).toFixed(2)}`;
@@ -536,7 +545,7 @@ function renderEd(){
   return `<div class="er"><strong>${esc(o.n)}</strong><span class="od">${od.toFixed(2)}</span><button class="x" data-rm="${i}" aria-label="Remove">✕</button>
   <small>${esc(r.e.home)} v ${esc(r.e.away)} · ${esc(r.e.league)} · ${fmt(o.p)} chance ${chip(c,t)}${ev>.03?' '+chip('ok','+'+Math.round(ev*100)+'% value'):ev<-.12?' '+chip('no','poor price'):''}${r.sel!==r.orig?' '+chip('mid','changed'):''}</small>${sel(r,i)}</div>`}).join('');
  $('edOut').innerHTML=`<div class="sum" style="margin-bottom:6px"><span>Matched</span><span>${known} of ${edRows.length} picks</span><span>Total odds</span><span class="big">${tot.toFixed(2)}</span><span>Chance all win</span><span>${fmt(pr)}</span></div>${rows}
- <div class="row" style="margin-top:12px"><button class="btn" id="edToSlip">Send to my slip</button><button class="btn ghost" id="edCopy">Copy picks list</button></div><p class="msg" id="edMsg"></p>`;
+ <div class="row" style="margin-top:12px"><button class="btn" id="edToSlip">Send to my slip</button><button class="btn ghost" id="edCopy">Copy picks list</button></div><p class="msg" id="edMsg"></p><div class="book" data-book hidden style="margin-top:8px"></div>`;fillBook();
  $('edToSlip').onclick=()=>{slip=edRows.filter(r=>r.e&&r.sel).map(r=>{const o=r.opts.find(x=>x.k===r.sel);return{id:r.e.id,h:r.e.home,a:r.e.away,k:'E'+o.k,n:o.n,od:edOdds(r),p:o.p,book:''}});renderSlip();location.hash='matches';flash('Edited slip loaded. Tap Generate code to share it.')};
  $('edCopy').onclick=async()=>{const t=edRows.filter(r=>r.e&&r.sel).map((r,i)=>{const o=r.opts.find(x=>x.k===r.sel);return`${i+1}. ${r.e.home} v ${r.e.away}: ${o.n} @ ${edOdds(r).toFixed(2)}`}).join('\n')+`\nTotal odds ${tot.toFixed(2)}`;
   try{await navigator.clipboard.writeText(t);$('edMsg').textContent='Copied. Paste it into any bookmaker to rebook.'}catch(e){$('edMsg').textContent='Copy blocked: select and copy by hand.'}};
@@ -560,6 +569,29 @@ $('edSafe').onclick=()=>optimise(0);
 $('edOpt').onclick=()=>{const cur=edRows.filter(r=>r.e&&r.sel).reduce((a,r)=>a*edOdds(r),1);optimise(+$('edT').value||+cur.toFixed(2))};
 $('edOut').addEventListener('change',ev=>{const s=ev.target.closest('select[data-i]');if(s){edRows[+s.dataset.i].sel=s.value||null;renderEd()}});
 $('edOut').addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(b){edRows.splice(+b.dataset.rm,1);renderEd()}});
+
+// ---------- affiliate links and ads (public/config.json) ----------
+let cfg={bookmakers:[],ads:{}};
+const bookHtml=()=>{const b=(cfg.bookmakers||[]).filter(x=>/^https:\/\//.test(x.url||''));
+ return b.length?`<span class="note">Copy the picks, then book them at:</span><div class="bk">${b.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener sponsored" data-aff="${esc(x.name)}">${esc(x.name)}</a>`).join('')}</div>`:''};
+function fillBook(){const h=bookHtml();for(const el of document.querySelectorAll('[data-book]')){el.innerHTML=h;el.hidden=!h}}
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[data-aff]');if(!a)return;
+ // copy the slip as text so it's ready to paste or rebuild at the bookmaker
+ const src=a.closest('#vAcca')?'acca':a.closest('#vEditor')?'editor':'slip';
+ const txt=src==='slip'?slip.map((s,i)=>`${i+1}. ${s.h} v ${s.a}: ${s.n} @ ${s.od.toFixed(2)}`).join('\n'):'';
+ if(txt)navigator.clipboard?.writeText(txt).catch(()=>{});});
+async function loadCfg(){
+ try{cfg=await (await fetch('/config.json',{cache:'no-store'})).json()}catch(e){return}
+ fillBook();
+ const ad=cfg.ads||{},top=$('adTop');
+ if(/^https:\/\//.test(ad.banner?.image||'')&&/^https:\/\//.test(ad.banner?.link||'')){
+  top.innerHTML=`<small>Advertisement</small><a href="${esc(ad.banner.link)}" target="_blank" rel="noopener sponsored"><img src="${esc(ad.banner.image)}" alt="${esc(ad.banner.alt||'Advertisement')}"></a>`;top.hidden=false}
+ else if(/^ca-pub-\d+$/.test(ad.adsenseClient||'')&&/^\d+$/.test(ad.adsenseSlot||'')){
+  const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+ad.adsenseClient;document.head.appendChild(sc);
+  top.innerHTML=`<small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(ad.adsenseClient)}" data-ad-slot="${esc(ad.adsenseSlot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;top.hidden=false;
+  try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
+}
+loadCfg();
 addEventListener('hashchange',route);route();
 
 setInterval(()=>{if(!document.hidden)loadOdds(true)},5*60*1000); // refresh odds and live scores
