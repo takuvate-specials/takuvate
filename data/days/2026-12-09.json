@@ -32,7 +32,15 @@
     "goalsProb": 0.501,
     "winnerProb": 0.6381
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    97,
+    111
+   ],
+   "hits": {
+    "result": true,
+    "goals": false
+   }
   },
   {
    "id": "c3b57d1696c9a70238a581ec77f73205",
@@ -65,7 +73,15 @@
     "goalsProb": 0.502,
     "winnerProb": 0.7628
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    91,
+    109
+   ],
+   "hits": {
+    "result": true,
+    "goals": true
+   }
   },
   {
    "id": "8742d72bd33f03a724809542a766f7d4",
@@ -74,34 +90,34 @@
    "home": "Real Betis",
    "away": "Como",
    "start": "2026-12-09T17:45:00Z",
-   "saved": "2026-12-08T23:27:50.692Z",
+   "saved": "2026-12-09T06:26:28.330Z",
    "probs": [
     {
      "name": "Real Betis",
-     "prob": 0.3785,
-     "best": 2.64
+     "prob": 0.3802,
+     "best": 2.65
     },
     {
      "name": "Draw",
-     "prob": 0.2513,
+     "prob": 0.2506,
      "best": 4
     },
     {
      "name": "Como",
-     "prob": 0.3702,
-     "best": 2.72
+     "prob": 0.3692,
+     "best": 2.7
     }
    ],
    "totals": {
     "point": 3.5,
-    "over": 0.4216
+    "over": 0.4226
    },
    "pred": {
     "winner": "Real Betis",
     "line": 3.5,
     "goals": "Under",
-    "goalsProb": 0.578,
-    "winnerProb": 0.3785,
+    "goalsProb": 0.577,
+    "winnerProb": 0.3802,
     "xg": [
      1.65,
      1.65
@@ -122,40 +138,40 @@
    "home": "ŠK Slovan Bratislava",
    "away": "Shakhtar Donetsk",
    "start": "2026-12-09T17:45:00Z",
-   "saved": "2026-12-08T23:27:50.692Z",
+   "saved": "2026-12-09T06:26:28.330Z",
    "probs": [
     {
      "name": "ŠK Slovan Bratislava",
-     "prob": 0.1897,
-     "best": 5.5
+     "prob": 0.1918,
+     "best": 5.4
     },
     {
      "name": "Draw",
-     "prob": 0.2326,
-     "best": 4.31
+     "prob": 0.2376,
+     "best": 4.25
     },
     {
      "name": "Shakhtar Donetsk",
-     "prob": 0.5777,
-     "best": 1.7
+     "prob": 0.5706,
+     "best": 1.73
     }
    ],
    "totals": {
     "point": 2.5,
-    "over": 0.5775
+    "over": 0.5589
    },
    "pred": {
     "winner": "Shakhtar Donetsk",
     "line": 2.5,
     "goals": "Over",
-    "goalsProb": 0.578,
-    "winnerProb": 0.5777,
+    "goalsProb": 0.559,
+    "winnerProb": 0.5706,
     "xg": [
-     1.05,
-     1.95
+     1,
+     1.9
     ],
     "btts": "Yes",
-    "bttsProb": 0.558,
+    "bttsProb": 0.538,
     "score": [
      1,
      1
@@ -170,40 +186,40 @@
    "home": "Arsenal",
    "away": "Real Madrid",
    "start": "2026-12-09T20:00:00Z",
-   "saved": "2026-12-08T23:27:50.692Z",
+   "saved": "2026-12-09T06:26:28.330Z",
    "probs": [
     {
      "name": "Arsenal",
-     "prob": 0.4312,
-     "best": 2.3
+     "prob": 0.4197,
+     "best": 2.4
     },
     {
      "name": "Draw",
-     "prob": 0.2448,
-     "best": 4.2
+     "prob": 0.2521,
+     "best": 4.1
     },
     {
      "name": "Real Madrid",
-     "prob": 0.324,
-     "best": 3.1
+     "prob": 0.3282,
+     "best": 3.06
     }
    ],
    "totals": {
-    "point": 3.5,
-    "over": 0.4018
+    "point": 2.5,
+    "over": 0.5473
    },
    "pred": {
     "winner": "Arsenal",
-    "line": 3.5,
-    "goals": "Under",
-    "goalsProb": 0.598,
-    "winnerProb": 0.4312,
+    "line": 2.5,
+    "goals": "Over",
+    "goalsProb": 0.547,
+    "winnerProb": 0.4197,
     "xg": [
-     1.75,
-     1.5
+     1.55,
+     1.35
     ],
     "btts": "Yes",
-    "bttsProb": 0.642,
+    "bttsProb": 0.584,
     "score": [
      1,
      1
@@ -218,40 +234,40 @@
    "home": "PSV Eindhoven",
    "away": "Atlético Madrid",
    "start": "2026-12-09T20:00:00Z",
-   "saved": "2026-12-08T23:27:50.692Z",
+   "saved": "2026-12-09T06:26:28.330Z",
    "probs": [
     {
      "name": "PSV Eindhoven",
-     "prob": 0.2729,
-     "best": 3.8
+     "prob": 0.2606,
+     "best": 3.95
     },
     {
      "name": "Draw",
-     "prob": 0.2368,
+     "prob": 0.2346,
      "best": 4.3
     },
     {
      "name": "Atlético Madrid",
-     "prob": 0.4902,
-     "best": 2.01
+     "prob": 0.5048,
+     "best": 1.95
     }
    ],
    "totals": {
     "point": 3.5,
-    "over": 0.4524
+    "over": 0.4512
    },
    "pred": {
     "winner": "Atlético Madrid",
     "line": 3.5,
     "goals": "Under",
-    "goalsProb": 0.548,
-    "winnerProb": 0.4902,
+    "goalsProb": 0.549,
+    "winnerProb": 0.5048,
     "xg": [
-     1.45,
+     1.4,
      2
     ],
     "btts": "Yes",
-    "bttsProb": 0.662,
+    "bttsProb": 0.651,
     "score": [
      1,
      2
@@ -266,34 +282,34 @@
    "home": "RC Lens",
    "away": "Bodø/Glimt",
    "start": "2026-12-09T20:00:00Z",
-   "saved": "2026-12-08T23:27:50.692Z",
+   "saved": "2026-12-09T06:26:28.330Z",
    "probs": [
     {
      "name": "RC Lens",
-     "prob": 0.3999,
-     "best": 2.54
+     "prob": 0.3987,
+     "best": 2.56
     },
     {
      "name": "Draw",
-     "prob": 0.2454,
-     "best": 4
+     "prob": 0.2455,
+     "best": 4.25
     },
     {
      "name": "Bodø/Glimt",
-     "prob": 0.3546,
+     "prob": 0.3558,
      "best": 2.85
     }
    ],
    "totals": {
     "point": 3.5,
-    "over": 0.4707
+    "over": 0.4654
    },
    "pred": {
     "winner": "RC Lens",
     "line": 3.5,
     "goals": "Under",
-    "goalsProb": 0.529,
-    "winnerProb": 0.3999,
+    "goalsProb": 0.535,
+    "winnerProb": 0.3987,
     "xg": [
      1.8,
      1.7
@@ -314,40 +330,40 @@
    "home": "Borussia Dortmund",
    "away": "Inter Milan",
    "start": "2026-12-09T20:00:00Z",
-   "saved": "2026-12-08T23:27:50.692Z",
+   "saved": "2026-12-09T06:26:28.330Z",
    "probs": [
     {
      "name": "Borussia Dortmund",
-     "prob": 0.3807,
+     "prob": 0.3797,
      "best": 2.64
     },
     {
      "name": "Draw",
-     "prob": 0.2516,
-     "best": 4
+     "prob": 0.2531,
+     "best": 3.95
     },
     {
      "name": "Inter Milan",
-     "prob": 0.3678,
-     "best": 2.7
+     "prob": 0.3672,
+     "best": 2.73
     }
    ],
    "totals": {
     "point": 3.5,
-    "over": 0.4637
+    "over": 0.4472
    },
    "pred": {
     "winner": "Borussia Dortmund",
     "line": 3.5,
     "goals": "Under",
-    "goalsProb": 0.536,
-    "winnerProb": 0.3807,
+    "goalsProb": 0.553,
+    "winnerProb": 0.3797,
     "xg": [
-     1.75,
-     1.75
+     1.7,
+     1.7
     ],
     "btts": "Yes",
-    "bttsProb": 0.683,
+    "bttsProb": 0.668,
     "score": [
      1,
      1
@@ -362,34 +378,34 @@
    "home": "LASK",
    "away": "Fenerbahce",
    "start": "2026-12-09T20:00:00Z",
-   "saved": "2026-12-08T23:27:50.692Z",
+   "saved": "2026-12-09T06:26:28.330Z",
    "probs": [
     {
      "name": "LASK",
-     "prob": 0.3372,
-     "best": 2.96
+     "prob": 0.3359,
+     "best": 3
     },
     {
      "name": "Draw",
-     "prob": 0.2532,
-     "best": 3.95
+     "prob": 0.2524,
+     "best": 4
     },
     {
      "name": "Fenerbahce",
-     "prob": 0.4096,
-     "best": 2.42
+     "prob": 0.4117,
+     "best": 2.4
     }
    ],
    "totals": {
     "point": 3.5,
-    "over": 0.4446
+    "over": 0.4483
    },
    "pred": {
     "winner": "Fenerbahce",
     "line": 3.5,
     "goals": "Under",
-    "goalsProb": 0.555,
-    "winnerProb": 0.4096,
+    "goalsProb": 0.552,
+    "winnerProb": 0.4117,
     "xg": [
      1.6,
      1.8
@@ -410,40 +426,40 @@
    "home": "VfB Stuttgart",
    "away": "Lille",
    "start": "2026-12-09T20:00:00Z",
-   "saved": "2026-12-08T23:27:50.692Z",
+   "saved": "2026-12-09T06:26:28.330Z",
    "probs": [
     {
      "name": "VfB Stuttgart",
-     "prob": 0.5015,
-     "best": 1.99
+     "prob": 0.4953,
+     "best": 2.04
     },
     {
      "name": "Draw",
-     "prob": 0.2391,
+     "prob": 0.241,
      "best": 4.2
     },
     {
      "name": "Lille",
-     "prob": 0.2593,
-     "best": 3.98
+     "prob": 0.2637,
+     "best": 3.95
     }
    ],
    "totals": {
     "point": 3.5,
-    "over": 0.4254
+    "over": 0.4296
    },
    "pred": {
     "winner": "VfB Stuttgart",
     "line": 3.5,
     "goals": "Under",
-    "goalsProb": 0.575,
-    "winnerProb": 0.5015,
+    "goalsProb": 0.57,
+    "winnerProb": 0.4953,
     "xg": [
      1.95,
-     1.35
+     1.4
     ],
     "btts": "Yes",
-    "bttsProb": 0.635,
+    "bttsProb": 0.646,
     "score": [
      1,
      1
@@ -458,34 +474,34 @@
    "home": "Liverpool",
    "away": "Porto",
    "start": "2026-12-09T20:00:00Z",
-   "saved": "2026-12-08T23:27:50.692Z",
+   "saved": "2026-12-09T06:26:28.330Z",
    "probs": [
     {
      "name": "Liverpool",
-     "prob": 0.6372,
-     "best": 1.55
+     "prob": 0.6404,
+     "best": 1.54
     },
     {
      "name": "Draw",
-     "prob": 0.2033,
-     "best": 4.93
+     "prob": 0.2037,
+     "best": 4.9
     },
     {
      "name": "Porto",
-     "prob": 0.1595,
-     "best": 6.6
+     "prob": 0.1558,
+     "best": 6.8
     }
    ],
    "totals": {
     "point": 3.5,
-    "over": 0.425
+    "over": 0.4165
    },
    "pred": {
     "winner": "Liverpool",
     "line": 3.5,
     "goals": "Under",
-    "goalsProb": 0.575,
-    "winnerProb": 0.6372,
+    "goalsProb": 0.584,
+    "winnerProb": 0.6404,
     "xg": [
      2.25,
      1.05

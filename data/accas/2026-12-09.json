@@ -18,7 +18,11 @@
    "home": "Atlanta Hawks",
    "away": "Boston Celtics",
    "start": "2026-12-09T00:10:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    97,
+    111
+   ]
   },
   {
    "type": "totals",
