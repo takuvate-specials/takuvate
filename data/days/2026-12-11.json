@@ -1,0 +1,434 @@
+{
+ "date": "2026-12-11",
+ "matches": [
+  {
+   "id": "9cfc9baa9752f981c0113b26b79b944b",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Charlotte Hornets",
+   "away": "New York Knicks",
+   "start": "2026-12-11T00:10:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Charlotte Hornets",
+     "prob": 0.369,
+     "best": 2.7
+    },
+    {
+     "name": "New York Knicks",
+     "prob": 0.631,
+     "best": 1.58
+    }
+   ],
+   "totals": {
+    "point": 207.5,
+    "over": 0.5024
+   },
+   "pred": {
+    "winner": "New York Knicks",
+    "line": 207.5,
+    "goals": "Over",
+    "goalsProb": 0.502,
+    "winnerProb": 0.631
+   },
+   "status": "pending"
+  },
+  {
+   "id": "08522dc3db2b639b91f104d6bfb17fc4",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Orlando Magic",
+   "away": "Chicago Bulls",
+   "start": "2026-12-11T00:10:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Orlando Magic",
+     "prob": 0.7342,
+     "best": 1.34
+    },
+    {
+     "name": "Chicago Bulls",
+     "prob": 0.2658,
+     "best": 3.85
+    }
+   ],
+   "totals": {
+    "point": 220.5,
+    "over": 0.4969
+   },
+   "pred": {
+    "winner": "Orlando Magic",
+    "line": 220.5,
+    "goals": "Under",
+    "goalsProb": 0.503,
+    "winnerProb": 0.7342
+   },
+   "status": "pending"
+  },
+  {
+   "id": "0127f11f2b5ec6f56a381eb4782930f2",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Philadelphia 76ers",
+   "away": "Detroit Pistons",
+   "start": "2026-12-11T00:10:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Philadelphia 76ers",
+     "prob": 0.6427,
+     "best": 1.52
+    },
+    {
+     "name": "Detroit Pistons",
+     "prob": 0.3573,
+     "best": 2.88
+    }
+   ],
+   "totals": {
+    "point": 214.5,
+    "over": 0.5021
+   },
+   "pred": {
+    "winner": "Philadelphia 76ers",
+    "line": 214.5,
+    "goals": "Over",
+    "goalsProb": 0.502,
+    "winnerProb": 0.6427
+   },
+   "status": "pending"
+  },
+  {
+   "id": "97c753cd144d320869fe16855811442c",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Washington Wizards",
+   "away": "Indiana Pacers",
+   "start": "2026-12-11T00:10:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Washington Wizards",
+     "prob": 0.3605,
+     "best": 2.78
+    },
+    {
+     "name": "Indiana Pacers",
+     "prob": 0.6395,
+     "best": 1.54
+    }
+   ],
+   "totals": {
+    "point": 232.5,
+    "over": 0.5042
+   },
+   "pred": {
+    "winner": "Indiana Pacers",
+    "line": 232.5,
+    "goals": "Over",
+    "goalsProb": 0.504,
+    "winnerProb": 0.6395
+   },
+   "status": "pending"
+  },
+  {
+   "id": "b7805ab7469f9b223ebcc6617187b894",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Brooklyn Nets",
+   "away": "New Orleans Pelicans",
+   "start": "2026-12-11T00:40:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Brooklyn Nets",
+     "prob": 0.5109,
+     "best": 1.94
+    },
+    {
+     "name": "New Orleans Pelicans",
+     "prob": 0.4891,
+     "best": 2.04
+    }
+   ],
+   "totals": {
+    "point": 231.5,
+    "over": 0.4987
+   },
+   "pred": {
+    "winner": "Brooklyn Nets",
+    "line": 231.5,
+    "goals": "Under",
+    "goalsProb": 0.501,
+    "winnerProb": 0.5109
+   },
+   "status": "pending"
+  },
+  {
+   "id": "8f37fc98874409376b3906a21cdd96fe",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Miami Heat",
+   "away": "Cleveland Cavaliers",
+   "start": "2026-12-11T00:40:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Miami Heat",
+     "prob": 0.5295,
+     "best": 1.88
+    },
+    {
+     "name": "Cleveland Cavaliers",
+     "prob": 0.4705,
+     "best": 2.12
+    }
+   ],
+   "totals": {
+    "point": 235.5,
+    "over": 0.501
+   },
+   "pred": {
+    "winner": "Miami Heat",
+    "line": 235.5,
+    "goals": "Over",
+    "goalsProb": 0.501,
+    "winnerProb": 0.5295
+   },
+   "status": "pending"
+  },
+  {
+   "id": "947a00c94af0d88d060932f54c5feddc",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Dallas Mavericks",
+   "away": "Portland Trail Blazers",
+   "start": "2026-12-11T01:10:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Dallas Mavericks",
+     "prob": 0.5196,
+     "best": 1.92
+    },
+    {
+     "name": "Portland Trail Blazers",
+     "prob": 0.4804,
+     "best": 2.08
+    }
+   ],
+   "totals": {
+    "point": 226.5,
+    "over": 0.5
+   },
+   "pred": {
+    "winner": "Dallas Mavericks",
+    "line": 226.5,
+    "goals": "Over",
+    "goalsProb": 0.5,
+    "winnerProb": 0.5196
+   },
+   "status": "pending"
+  },
+  {
+   "id": "90fc937b955e4c01e41b871f73b867df",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Milwaukee Bucks",
+   "away": "Toronto Raptors",
+   "start": "2026-12-11T01:10:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Milwaukee Bucks",
+     "prob": 0.3048,
+     "best": 3.35
+    },
+    {
+     "name": "Toronto Raptors",
+     "prob": 0.6952,
+     "best": 1.41
+    }
+   ],
+   "totals": {
+    "point": 226.5,
+    "over": 0.4996
+   },
+   "pred": {
+    "winner": "Toronto Raptors",
+    "line": 226.5,
+    "goals": "Under",
+    "goalsProb": 0.5,
+    "winnerProb": 0.6952
+   },
+   "status": "pending"
+  },
+  {
+   "id": "88c22bc043ecfdd25c812ef826078964",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Phoenix Suns",
+   "away": "Oklahoma City Thunder",
+   "start": "2026-12-11T02:10:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Phoenix Suns",
+     "prob": 0.4174,
+     "best": 2.42
+    },
+    {
+     "name": "Oklahoma City Thunder",
+     "prob": 0.5826,
+     "best": 1.69
+    }
+   ],
+   "totals": {
+    "point": 220.5,
+    "over": 0.5003
+   },
+   "pred": {
+    "winner": "Oklahoma City Thunder",
+    "line": 220.5,
+    "goals": "Over",
+    "goalsProb": 0.5,
+    "winnerProb": 0.5826
+   },
+   "status": "pending"
+  },
+  {
+   "id": "082229b34046755cce9df8b6652744d5",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Golden State Warriors",
+   "away": "Denver Nuggets",
+   "start": "2026-12-11T03:10:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Golden State Warriors",
+     "prob": 0.4832,
+     "best": 2.02
+    },
+    {
+     "name": "Denver Nuggets",
+     "prob": 0.5168,
+     "best": 1.96
+    }
+   ],
+   "totals": {
+    "point": 231.5,
+    "over": 0.5025
+   },
+   "pred": {
+    "winner": "Denver Nuggets",
+    "line": 231.5,
+    "goals": "Over",
+    "goalsProb": 0.502,
+    "winnerProb": 0.5168
+   },
+   "status": "pending"
+  },
+  {
+   "id": "478c873076947541deaa246014de6935",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Los Angeles Lakers",
+   "away": "Utah Jazz",
+   "start": "2026-12-11T03:10:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Los Angeles Lakers",
+     "prob": 0.6749,
+     "best": 1.45
+    },
+    {
+     "name": "Utah Jazz",
+     "prob": 0.3251,
+     "best": 3.15
+    }
+   ],
+   "totals": {
+    "point": 222.5,
+    "over": 0.4991
+   },
+   "pred": {
+    "winner": "Los Angeles Lakers",
+    "line": 222.5,
+    "goals": "Under",
+    "goalsProb": 0.501,
+    "winnerProb": 0.6749
+   },
+   "status": "pending"
+  },
+  {
+   "id": "ab300cf206757206cdec046fb0c4c002",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Sacramento Kings",
+   "away": "Minnesota Timberwolves",
+   "start": "2026-12-11T03:10:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Sacramento Kings",
+     "prob": 0.233,
+     "best": 4.6
+    },
+    {
+     "name": "Minnesota Timberwolves",
+     "prob": 0.767,
+     "best": 1.27
+    }
+   ],
+   "totals": {
+    "point": 216.5,
+    "over": 0.5046
+   },
+   "pred": {
+    "winner": "Minnesota Timberwolves",
+    "line": 216.5,
+    "goals": "Over",
+    "goalsProb": 0.505,
+    "winnerProb": 0.767
+   },
+   "status": "pending"
+  },
+  {
+   "id": "34ff61dda661c447d568b9cfa765c26d",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Los Angeles Clippers",
+   "away": "Houston Rockets",
+   "start": "2026-12-11T03:40:00Z",
+   "saved": "2026-12-10T06:35:36.943Z",
+   "probs": [
+    {
+     "name": "Los Angeles Clippers",
+     "prob": 0.2382,
+     "best": 4.5
+    },
+    {
+     "name": "Houston Rockets",
+     "prob": 0.7618,
+     "best": 1.28
+    }
+   ],
+   "totals": {
+    "point": 221.5,
+    "over": 0.504
+   },
+   "pred": {
+    "winner": "Houston Rockets",
+    "line": 221.5,
+    "goals": "Over",
+    "goalsProb": 0.504,
+    "winnerProb": 0.7618
+   },
+   "status": "pending"
+  }
+ ]
+}
