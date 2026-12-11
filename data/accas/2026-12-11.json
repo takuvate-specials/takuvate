@@ -1,0 +1,83 @@
+{
+ "date": "2026-12-11",
+ "published": "2026-12-11T06:25:25.840Z",
+ "target": 20,
+ "totalOdds": 21.37,
+ "chance": 0.0455,
+ "status": "pending",
+ "picks": [
+  {
+   "type": "totals",
+   "outcome": "Over",
+   "point": 2.5,
+   "label": "Over 2.5",
+   "prob": 0.538,
+   "odds": 1.84,
+   "id": "dd58d91fd38ea068041fc37be366c5eb",
+   "sport": "soccer_germany_bundesliga",
+   "league": "Bundesliga - Germany",
+   "home": "Hamburger SV",
+   "away": "FC Schalke 04",
+   "start": "2026-12-11T19:30:00Z",
+   "result": "pending"
+  },
+  {
+   "type": "totals",
+   "outcome": "Under",
+   "point": 3.5,
+   "label": "Under 3.5",
+   "prob": 0.593,
+   "odds": 1.68,
+   "id": "1b63a3566be0565c98f62582f98a34e3",
+   "sport": "soccer_italy_serie_a",
+   "league": "Serie A - Italy",
+   "home": "Udinese",
+   "away": "Frosinone",
+   "start": "2026-12-11T19:45:00Z",
+   "result": "pending"
+  },
+  {
+   "type": "h2h",
+   "outcome": "Toulouse",
+   "label": "Toulouse to win",
+   "prob": 0.511,
+   "odds": 1.92,
+   "id": "04006bf5491b1c28063fcc8f2dfeda90",
+   "sport": "soccer_france_ligue_one",
+   "league": "Ligue 1 - France",
+   "home": "Auxerre",
+   "away": "Toulouse",
+   "start": "2026-12-11T19:45:00Z",
+   "result": "pending"
+  },
+  {
+   "type": "totals",
+   "outcome": "Under",
+   "point": 2.5,
+   "label": "Under 2.5",
+   "prob": 0.504,
+   "odds": 2,
+   "id": "47bfe91f9fbf172b58a05ba2416f2f32",
+   "sport": "soccer_spain_la_liga",
+   "league": "La Liga - Spain",
+   "home": "Elche CF",
+   "away": "Sevilla",
+   "start": "2026-12-11T20:00:00Z",
+   "result": "pending"
+  },
+  {
+   "type": "h2h",
+   "outcome": "San Antonio Spurs",
+   "label": "San Antonio Spurs to win",
+   "prob": 0.553,
+   "odds": 1.8,
+   "id": "dbacd94b21acb42d8ed42a76ed0f7a73",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Boston Celtics",
+   "away": "San Antonio Spurs",
+   "start": "2026-12-12T01:10:00Z",
+   "result": "pending"
+  }
+ ]
+}

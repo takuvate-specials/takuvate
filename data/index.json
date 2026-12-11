@@ -1,11 +1,26 @@
 {
- "updated": "2026-12-10T23:56:59.542Z",
+ "updated": "2026-12-11T06:25:25.840Z",
  "days": [
   {
-   "date": "2026-12-11",
-   "matches": 13,
+   "date": "2026-12-12",
+   "matches": 16,
    "done": 0,
    "hits": {}
+  },
+  {
+   "date": "2026-12-11",
+   "matches": 17,
+   "done": 13,
+   "hits": {
+    "result": [
+     7,
+     13
+    ],
+    "goals": [
+     5,
+     13
+    ]
+   }
   },
   {
    "date": "2026-12-09",
@@ -33,11 +48,18 @@
  ],
  "accas": [
   {
+   "date": "2026-12-11",
+   "odds": 21.37,
+   "picks": 5,
+   "won": 0,
+   "status": "pending"
+  },
+  {
    "date": "2026-12-10",
    "odds": 15.3,
    "picks": 6,
-   "won": 0,
-   "status": "pending"
+   "won": 2,
+   "status": "lost"
   },
   {
    "date": "2026-12-09",

@@ -4,7 +4,7 @@
  "target": 20,
  "totalOdds": 15.3,
  "chance": 0.0587,
- "status": "pending",
+ "status": "lost",
  "picks": [
   {
    "type": "h2h",
@@ -18,7 +18,11 @@
    "home": "Orlando Magic",
    "away": "Chicago Bulls",
    "start": "2026-12-11T00:10:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    101,
+    106
+   ]
   },
   {
    "type": "h2h",
@@ -32,7 +36,11 @@
    "home": "Charlotte Hornets",
    "away": "New York Knicks",
    "start": "2026-12-11T00:10:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    103,
+    114
+   ]
   },
   {
    "type": "h2h",
@@ -46,7 +54,11 @@
    "home": "Philadelphia 76ers",
    "away": "Detroit Pistons",
    "start": "2026-12-11T00:10:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    93,
+    110
+   ]
   },
   {
    "type": "totals",
@@ -61,7 +73,11 @@
    "home": "Brooklyn Nets",
    "away": "New Orleans Pelicans",
    "start": "2026-12-11T00:40:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    121,
+    116
+   ]
   },
   {
    "type": "h2h",
@@ -75,7 +91,11 @@
    "home": "Phoenix Suns",
    "away": "Oklahoma City Thunder",
    "start": "2026-12-11T02:10:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    104,
+    123
+   ]
   },
   {
    "type": "h2h",
@@ -89,7 +109,11 @@
    "home": "Los Angeles Lakers",
    "away": "Utah Jazz",
    "start": "2026-12-11T03:10:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    119,
+    120
+   ]
   }
  ]
 }
