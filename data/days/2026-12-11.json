@@ -580,7 +580,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    1,
+    3
+   ],
+   "hits": {
+    "result": false,
+    "goals": true,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "1b63a3566be0565c98f62582f98a34e3",
@@ -628,7 +638,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    2,
+    3
+   ],
+   "hits": {
+    "result": true,
+    "goals": false,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "04006bf5491b1c28063fcc8f2dfeda90",
@@ -676,7 +696,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    1,
+    1
+   ],
+   "hits": {
+    "result": false,
+    "goals": false,
+    "btts": true,
+    "score": true
+   }
   },
   {
    "id": "47bfe91f9fbf172b58a05ba2416f2f32",
@@ -724,7 +754,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    0,
+    0
+   ],
+   "hits": {
+    "result": false,
+    "goals": true,
+    "btts": false,
+    "score": false
+   }
   }
  ]
 }

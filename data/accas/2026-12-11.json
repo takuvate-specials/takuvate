@@ -4,7 +4,7 @@
  "target": 20,
  "totalOdds": 21.37,
  "chance": 0.0455,
- "status": "pending",
+ "status": "lost",
  "picks": [
   {
    "type": "totals",
@@ -19,7 +19,11 @@
    "home": "Hamburger SV",
    "away": "FC Schalke 04",
    "start": "2026-12-11T19:30:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    1,
+    3
+   ]
   },
   {
    "type": "totals",
@@ -34,7 +38,11 @@
    "home": "Udinese",
    "away": "Frosinone",
    "start": "2026-12-11T19:45:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    2,
+    3
+   ]
   },
   {
    "type": "h2h",
@@ -48,7 +56,11 @@
    "home": "Auxerre",
    "away": "Toulouse",
    "start": "2026-12-11T19:45:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    1,
+    1
+   ]
   },
   {
    "type": "totals",
@@ -63,7 +75,11 @@
    "home": "Elche CF",
    "away": "Sevilla",
    "start": "2026-12-11T20:00:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    0,
+    0
+   ]
   },
   {
    "type": "h2h",
