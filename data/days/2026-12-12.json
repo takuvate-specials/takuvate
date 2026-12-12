@@ -88,7 +88,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    3,
+    3
+   ],
+   "hits": {
+    "result": false,
+    "goals": true,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "e7d99229906cb5415e41b96f3e1319bc",
@@ -136,7 +146,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    0,
+    0
+   ],
+   "hits": {
+    "result": false,
+    "goals": true,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "3baadc83020fffc88db62884a1069b73",
@@ -184,7 +204,17 @@
      2
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    4,
+    1
+   ],
+   "hits": {
+    "result": false,
+    "goals": false,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "d8cb57580af2597eaa8fff65dce6c22f",
@@ -232,7 +262,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    4,
+    2
+   ],
+   "hits": {
+    "result": true,
+    "goals": false,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "d99f5a9ff1888d50bbdd89c9f4ea22b2",
@@ -280,7 +320,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    1,
+    4
+   ],
+   "hits": {
+    "result": false,
+    "goals": false,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "86f732609723b7b8d7aceda97a57073f",
@@ -328,7 +378,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    2,
+    1
+   ],
+   "hits": {
+    "result": true,
+    "goals": true,
+    "btts": true,
+    "score": true
+   }
   },
   {
    "id": "801891db3ea7475f18fd0a6454759397",
@@ -376,7 +436,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    0,
+    2
+   ],
+   "hits": {
+    "result": true,
+    "goals": false,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "719efb642d4e7a8c77f8eb9bd37e0039",
@@ -424,7 +494,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    0,
+    3
+   ],
+   "hits": {
+    "result": true,
+    "goals": true,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "6531f078db2bf0b53d3ea3c067f0ea9d",
@@ -472,7 +552,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    0,
+    0
+   ],
+   "hits": {
+    "result": false,
+    "goals": false,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "b98705db1a69c7166527803c3fb333fb",
@@ -520,7 +610,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    2,
+    0
+   ],
+   "hits": {
+    "result": true,
+    "goals": false,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "8355d2b362515c39c6512b7ae68a9ee1",
@@ -568,7 +668,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    2,
+    0
+   ],
+   "hits": {
+    "result": true,
+    "goals": true,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "56d607f7a2c1f59158ac8ebddcad0d49",
@@ -616,7 +726,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    0,
+    1
+   ],
+   "hits": {
+    "result": true,
+    "goals": false,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "6f104e29ae14ebba34d3b1059afbb51b",
@@ -664,7 +784,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    3,
+    3
+   ],
+   "hits": {
+    "result": false,
+    "goals": false,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "a0779dbc294bff027431b9ab20c1ef45",
@@ -712,7 +842,17 @@
      3
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    0,
+    6
+   ],
+   "hits": {
+    "result": true,
+    "goals": false,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "0ee7d2de961840b4b4d87dbb1ba3655f",
@@ -760,7 +900,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    2,
+    2
+   ],
+   "hits": {
+    "result": false,
+    "goals": false,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "2b8890e5bd604e0c0a81a306d2e26db5",
@@ -808,7 +958,17 @@
      0
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    2,
+    1
+   ],
+   "hits": {
+    "result": true,
+    "goals": true,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "937d5d2a271843f9e36240ad5adde19d",
@@ -856,7 +1016,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    1,
+    0
+   ],
+   "hits": {
+    "result": false,
+    "goals": false,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "a8e014bd2e0d084e5f8aacd32f7e046f",
@@ -904,7 +1074,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    0,
+    1
+   ],
+   "hits": {
+    "result": false,
+    "goals": false,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "3a0779ac46ba3e73bb7dda80861e555d",
@@ -952,7 +1132,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    2,
+    0
+   ],
+   "hits": {
+    "result": false,
+    "goals": true,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "bec1ad503aced23244a12656112a1292",
@@ -1000,7 +1190,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    1,
+    2
+   ],
+   "hits": {
+    "result": false,
+    "goals": true,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "52a005e23716872fc40b6471bdfcc80f",
@@ -1048,7 +1248,17 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    1,
+    1
+   ],
+   "hits": {
+    "result": false,
+    "goals": false,
+    "btts": true,
+    "score": false
+   }
   },
   {
    "id": "2bc28d93b1ed10f1fe59e33cbcff8120",

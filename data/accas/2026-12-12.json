@@ -4,7 +4,7 @@
  "target": 20,
  "totalOdds": 20.88,
  "chance": 0.0431,
- "status": "pending",
+ "status": "lost",
  "picks": [
   {
    "type": "h2h",
@@ -18,7 +18,11 @@
    "home": "VfB Stuttgart",
    "away": "Union Berlin",
    "start": "2026-12-12T14:30:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    2,
+    1
+   ]
   },
   {
    "type": "h2h",
@@ -32,7 +36,11 @@
    "home": "Borussia Dortmund",
    "away": "Augsburg",
    "start": "2026-12-12T14:30:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    4,
+    2
+   ]
   },
   {
    "type": "totals",
@@ -47,7 +55,11 @@
    "home": "Liverpool",
    "away": "Leeds United",
    "start": "2026-12-12T15:00:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    0,
+    0
+   ]
   },
   {
    "type": "h2h",
@@ -61,7 +73,11 @@
    "home": "Paris Saint Germain",
    "away": "Paris FC",
    "start": "2026-12-12T16:15:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    2,
+    0
+   ]
   },
   {
    "type": "h2h",
