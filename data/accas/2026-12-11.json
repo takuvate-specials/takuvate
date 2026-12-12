@@ -93,7 +93,11 @@
    "home": "Boston Celtics",
    "away": "San Antonio Spurs",
    "start": "2026-12-12T01:10:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    94,
+    84
+   ]
   }
  ]
 }
