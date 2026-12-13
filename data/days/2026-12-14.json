@@ -1,0 +1,152 @@
+{
+ "date": "2026-12-14",
+ "matches": [
+  {
+   "id": "668bd6ef9185b18eeb7e2c05a9e32f55",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Chicago Bulls",
+   "away": "Houston Rockets",
+   "start": "2026-12-13T23:10:00Z",
+   "saved": "2026-12-13T06:53:56.528Z",
+   "probs": [
+    {
+     "name": "Chicago Bulls",
+     "prob": 0.2228,
+     "best": 4.8
+    },
+    {
+     "name": "Houston Rockets",
+     "prob": 0.7772,
+     "best": 1.25
+    }
+   ],
+   "totals": {
+    "point": 226.5,
+    "over": 0.4951
+   },
+   "pred": {
+    "winner": "Houston Rockets",
+    "line": 226.5,
+    "goals": "Under",
+    "goalsProb": 0.505,
+    "winnerProb": 0.7772
+   },
+   "status": "pending"
+  },
+  {
+   "id": "ad23131e87eabaccf5cc629e9f93d8e3",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "San Antonio Spurs",
+   "away": "Los Angeles Clippers",
+   "start": "2026-12-14T00:10:00Z",
+   "saved": "2026-12-13T06:53:56.528Z",
+   "probs": [
+    {
+     "name": "San Antonio Spurs",
+     "prob": 0.6768,
+     "best": 1.44
+    },
+    {
+     "name": "Los Angeles Clippers",
+     "prob": 0.3232,
+     "best": 3.2
+    }
+   ],
+   "totals": {
+    "point": 221.5,
+    "over": 0.5033
+   },
+   "pred": {
+    "winner": "San Antonio Spurs",
+    "line": 221.5,
+    "goals": "Over",
+    "goalsProb": 0.503,
+    "winnerProb": 0.6768
+   },
+   "status": "pending"
+  },
+  {
+   "id": "06790e6c20f16ac2be8cda9f8a0f53a5",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Sacramento Kings",
+   "away": "New Orleans Pelicans",
+   "start": "2026-12-14T02:10:00Z",
+   "saved": "2026-12-13T06:53:56.528Z",
+   "probs": [
+    {
+     "name": "Sacramento Kings",
+     "prob": 0.4094,
+     "best": 2.48
+    },
+    {
+     "name": "New Orleans Pelicans",
+     "prob": 0.5906,
+     "best": 1.66
+    }
+   ],
+   "totals": {
+    "point": 230.5,
+    "over": 0.5041
+   },
+   "pred": {
+    "winner": "New Orleans Pelicans",
+    "line": 230.5,
+    "goals": "Over",
+    "goalsProb": 0.504,
+    "winnerProb": 0.5906
+   },
+   "status": "pending"
+  },
+  {
+   "id": "782e788027c3b83404872cc28710d661",
+   "sport": "soccer_italy_serie_a",
+   "league": "Serie A - Italy",
+   "home": "Atalanta BC",
+   "away": "Genoa",
+   "start": "2026-12-14T17:30:00Z",
+   "saved": "2026-12-13T06:53:56.528Z",
+   "probs": [
+    {
+     "name": "Atalanta BC",
+     "prob": 0.5233,
+     "best": 1.87
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2477,
+     "best": 4
+    },
+    {
+     "name": "Genoa",
+     "prob": 0.229,
+     "best": 4.6
+    }
+   ],
+   "totals": {
+    "point": 2.5,
+    "over": 0.5589
+   },
+   "pred": {
+    "winner": "Atalanta BC",
+    "line": 2.5,
+    "goals": "Over",
+    "goalsProb": 0.559,
+    "winnerProb": 0.5233,
+    "xg": [
+     1.8,
+     1.1
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.557,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  }
+ ]
+}
