@@ -91,7 +91,7 @@
    "home": "Memphis Grizzlies",
    "away": "Milwaukee Bucks",
    "start": "2026-12-12T22:10:00Z",
-   "result": "pending"
+   "result": "void"
   },
   {
    "type": "h2h",
