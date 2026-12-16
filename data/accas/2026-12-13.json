@@ -18,7 +18,7 @@
    "home": "Atlético Madrid",
    "away": "Valencia",
    "start": "2026-12-13T13:00:00Z",
-   "result": "pending"
+   "result": "void"
   },
   {
    "type": "h2h",
@@ -32,7 +32,7 @@
    "home": "Inter Milan",
    "away": "Torino",
    "start": "2026-12-13T14:00:00Z",
-   "result": "pending"
+   "result": "void"
   },
   {
    "type": "totals",
@@ -47,7 +47,7 @@
    "home": "Lorient",
    "away": "Lille",
    "start": "2026-12-13T14:00:00Z",
-   "result": "pending"
+   "result": "void"
   },
   {
    "type": "totals",
@@ -62,7 +62,7 @@
    "home": "Rennes",
    "away": "AS Monaco",
    "start": "2026-12-13T16:15:00Z",
-   "result": "pending"
+   "result": "void"
   },
   {
    "type": "h2h",
@@ -76,7 +76,7 @@
    "home": "Real Sociedad",
    "away": "Getafe",
    "start": "2026-12-13T17:30:00Z",
-   "result": "pending"
+   "result": "void"
   },
   {
    "type": "h2h",
@@ -90,7 +90,7 @@
    "home": "Oklahoma City Thunder",
    "away": "Toronto Raptors",
    "start": "2026-12-13T20:40:00Z",
-   "result": "pending"
+   "result": "void"
   },
   {
    "type": "h2h",
@@ -104,7 +104,7 @@
    "home": "Chicago Bulls",
    "away": "Houston Rockets",
    "start": "2026-12-13T23:10:00Z",
-   "result": "pending"
+   "result": "void"
   },
   {
    "type": "h2h",

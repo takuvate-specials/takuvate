@@ -278,7 +278,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "6bcb14fbbc5d27f1c5554eacb02fb46e",
@@ -326,7 +326,7 @@
      0
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "2c8e89da011b4cea07b855999e1af51d",
@@ -374,7 +374,7 @@
      0
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "4ca33aecfb8b326b3972b8d72f3ee179",
@@ -422,7 +422,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "34d1c7380c6c304f12e434c3c87e430f",
@@ -470,7 +470,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "a58eaac8980a07528ed33f8cca1c581b",
@@ -518,7 +518,7 @@
      0
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "3403ebd7d24ba00a0205b0cca08611cf",
@@ -566,7 +566,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "dba24353ff38d17b5b91f4394c6fbec9",
@@ -614,7 +614,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "fa2083aa036ed501e5e8290041f38046",
@@ -662,7 +662,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "1500f530acbfb0418a5b192d23c0fb31",
@@ -710,7 +710,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "df7807df6be2c01cc46b590122c1cd7c",
@@ -758,7 +758,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "5f1e91629baa58dae637cf7083427401",
@@ -806,7 +806,7 @@
      2
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "f6f4ca507cfce97686f1805091e6e4d2",
@@ -854,7 +854,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "b3903b03cf419718be3c7cdb35cc803d",
@@ -902,7 +902,7 @@
      0
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "142ab5c4e101ef1b5f5213d6d686ef2e",
@@ -950,7 +950,7 @@
      2
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "547d4be26857a5298eebdcb3e90b2ffa",
@@ -998,7 +998,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "39dfae8b536841370e74bd5579c9808b",
@@ -1046,7 +1046,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "db66ca98c55cc867b1bec7b9522dd070",
@@ -1094,7 +1094,7 @@
      1
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "b0e098cb07f4916a905fbc0863b15492",
@@ -1142,7 +1142,7 @@
      0
     ]
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "e7d2881a1bd0c61f732933569147c0e1",
@@ -1175,7 +1175,7 @@
     "goalsProb": 0.508,
     "winnerProb": 0.7251
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "61b7d7b7751ca34c201d398804342eea",
@@ -1208,7 +1208,7 @@
     "goalsProb": 0.501,
     "winnerProb": 0.6173
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "da1f721bc9aa6db90dd73d1f7796417b",
@@ -1241,7 +1241,7 @@
     "goalsProb": 0.504,
     "winnerProb": 0.5174
    },
-   "status": "pending"
+   "status": "void"
   }
  ]
 }
