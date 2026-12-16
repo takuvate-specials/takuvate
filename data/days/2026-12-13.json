@@ -32,7 +32,7 @@
     "goalsProb": 0.509,
     "winnerProb": 0.5041
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "ce52f05acc97569d227181b0b9bc145d",
@@ -65,7 +65,7 @@
     "goalsProb": 0.504,
     "winnerProb": 0.5805
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "85fb474afed9c2bc86f25ee774cce375",
@@ -98,7 +98,7 @@
     "goalsProb": 0.502,
     "winnerProb": 0.5694
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "107805571c077145074f4d64f1f3fc7d",
@@ -131,7 +131,7 @@
     "goalsProb": 0.505,
     "winnerProb": 0.5532
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "8a13fda6e93d0296138ec932e27ce4c7",
@@ -164,7 +164,7 @@
     "goalsProb": 0.502,
     "winnerProb": 0.5482
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "35922eac8c75252400466bad9209f15b",
@@ -197,7 +197,7 @@
     "goalsProb": 0.505,
     "winnerProb": 0.655
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "eb651a48ccd86464f3eb0a41dd67d465",
@@ -230,7 +230,7 @@
     "goalsProb": 0.506,
     "winnerProb": 0.525
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "e13b3fcbc90c658c72551d15ac24dbff",
