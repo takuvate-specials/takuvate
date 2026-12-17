@@ -65,7 +65,7 @@
     "goalsProb": 0.503,
     "winnerProb": 0.6768
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "06790e6c20f16ac2be8cda9f8a0f53a5",
@@ -98,7 +98,7 @@
     "goalsProb": 0.504,
     "winnerProb": 0.5906
    },
-   "status": "pending"
+   "status": "void"
   },
   {
    "id": "782e788027c3b83404872cc28710d661",

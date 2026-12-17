@@ -4,7 +4,7 @@
  "target": 20,
  "totalOdds": 24.01,
  "chance": 0.0367,
- "status": "pending",
+ "status": "won",
  "picks": [
   {
    "type": "h2h",
@@ -118,7 +118,7 @@
    "home": "San Antonio Spurs",
    "away": "Los Angeles Clippers",
    "start": "2026-12-14T00:10:00Z",
-   "result": "pending"
+   "result": "void"
   }
  ]
 }
