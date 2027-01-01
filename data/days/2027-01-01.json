@@ -1,0 +1,86 @@
+{
+ "date": "2027-01-01",
+ "matches": [
+  {
+   "id": "13207f9928ae7f8b9c7649a7cd22d9db",
+   "sport": "soccer_epl",
+   "league": "EPL",
+   "home": "Leeds United",
+   "away": "Everton",
+   "start": "2027-01-01T20:00:00Z",
+   "saved": "2027-01-01T05:44:24.441Z",
+   "probs": [
+    {
+     "name": "Leeds United",
+     "prob": 0.5235,
+     "best": 1.9
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2709,
+     "best": 3.7
+    },
+    {
+     "name": "Everton",
+     "prob": 0.2056,
+     "best": 5
+    }
+   ],
+   "totals": {
+    "point": 2.5,
+    "over": 0.4496
+   },
+   "pred": {
+    "winner": "Leeds United",
+    "line": 2.5,
+    "goals": "Under",
+    "goalsProb": 0.55,
+    "winnerProb": 0.5235,
+    "xg": [
+     1.55,
+     0.9
+    ],
+    "btts": "No",
+    "bttsProb": 0.533,
+    "score": [
+     1,
+     0
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "6aaf2faa33b42f9639075b084d480ddb",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Washington Wizards",
+   "away": "San Antonio Spurs",
+   "start": "2027-01-01T22:10:00Z",
+   "saved": "2027-01-01T05:44:24.441Z",
+   "probs": [
+    {
+     "name": "Washington Wizards",
+     "prob": 0.1571,
+     "best": 6.8
+    },
+    {
+     "name": "San Antonio Spurs",
+     "prob": 0.8429,
+     "best": 1.15
+    }
+   ],
+   "totals": {
+    "point": 217.5,
+    "over": 0.501
+   },
+   "pred": {
+    "winner": "San Antonio Spurs",
+    "line": 217.5,
+    "goals": "Over",
+    "goalsProb": 0.501,
+    "winnerProb": 0.8429
+   },
+   "status": "pending"
+  }
+ ]
+}
