@@ -47,7 +47,17 @@
      0
     ]
    },
-   "status": "pending"
+   "status": "done",
+   "final": [
+    3,
+    1
+   ],
+   "hits": {
+    "result": true,
+    "goals": false,
+    "btts": false,
+    "score": false
+   }
   },
   {
    "id": "6aaf2faa33b42f9639075b084d480ddb",
