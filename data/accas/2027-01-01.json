@@ -4,7 +4,7 @@
  "target": 20,
  "totalOdds": 22.15,
  "chance": 0.0399,
- "status": "pending",
+ "status": "lost",
  "picks": [
   {
    "type": "h2h",
@@ -36,7 +36,11 @@
    "home": "Detroit Pistons",
    "away": "Orlando Magic",
    "start": "2027-01-02T00:40:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    119,
+    104
+   ]
   },
   {
    "type": "totals",
@@ -51,7 +55,11 @@
    "home": "Toronto Raptors",
    "away": "Los Angeles Clippers",
    "start": "2027-01-02T00:40:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    130,
+    95
+   ]
   },
   {
    "type": "totals",
@@ -66,7 +74,11 @@
    "home": "Milwaukee Bucks",
    "away": "Philadelphia 76ers",
    "start": "2027-01-02T01:10:00Z",
-   "result": "pending"
+   "result": "lost",
+   "final": [
+    101,
+    113
+   ]
   },
   {
    "type": "h2h",
@@ -80,7 +92,11 @@
    "home": "Utah Jazz",
    "away": "Boston Celtics",
    "start": "2027-01-02T02:40:00Z",
-   "result": "pending"
+   "result": "won",
+   "final": [
+    107,
+    121
+   ]
   },
   {
    "type": "totals",

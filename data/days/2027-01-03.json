@@ -1,0 +1,791 @@
+{
+ "date": "2027-01-03",
+ "matches": [
+  {
+   "id": "b5d81f5defb6f0f0b18af7d1fd1e1a69",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Indiana Pacers",
+   "away": "Minnesota Timberwolves",
+   "start": "2027-01-03T00:10:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Indiana Pacers",
+     "prob": 0.435,
+     "best": 2.3
+    },
+    {
+     "name": "Minnesota Timberwolves",
+     "prob": 0.565,
+     "best": 1.74
+    }
+   ],
+   "totals": {
+    "point": 226.5,
+    "over": 0.5031
+   },
+   "pred": {
+    "winner": "Minnesota Timberwolves",
+    "line": 226.5,
+    "goals": "Over",
+    "goalsProb": 0.503,
+    "winnerProb": 0.565
+   },
+   "status": "pending"
+  },
+  {
+   "id": "96a3741b1258a8a7e316ccab01eeb271",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "New Orleans Pelicans",
+   "away": "Miami Heat",
+   "start": "2027-01-03T00:10:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "New Orleans Pelicans",
+     "prob": 0.3275,
+     "best": 3.2
+    },
+    {
+     "name": "Miami Heat",
+     "prob": 0.6725,
+     "best": 1.45
+    }
+   ],
+   "totals": {
+    "point": 231.5,
+    "over": 0.4951
+   },
+   "pred": {
+    "winner": "Miami Heat",
+    "line": 231.5,
+    "goals": "Under",
+    "goalsProb": 0.505,
+    "winnerProb": 0.6725
+   },
+   "status": "pending"
+  },
+  {
+   "id": "024295dee1d8fc6528906b7700f1d87a",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Atlanta Hawks",
+   "away": "Dallas Mavericks",
+   "start": "2027-01-03T00:40:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Atlanta Hawks",
+     "prob": 0.667,
+     "best": 1.51
+    },
+    {
+     "name": "Dallas Mavericks",
+     "prob": 0.333,
+     "best": 3.08
+    }
+   ],
+   "totals": {
+    "point": 225.5,
+    "over": 0.4961
+   },
+   "pred": {
+    "winner": "Atlanta Hawks",
+    "line": 225.5,
+    "goals": "Under",
+    "goalsProb": 0.504,
+    "winnerProb": 0.667
+   },
+   "status": "pending"
+  },
+  {
+   "id": "9d23a2619260a71988e5161681c994de",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Chicago Bulls",
+   "away": "Los Angeles Lakers",
+   "start": "2027-01-03T01:10:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Chicago Bulls",
+     "prob": 0.2924,
+     "best": 3.55
+    },
+    {
+     "name": "Los Angeles Lakers",
+     "prob": 0.7076,
+     "best": 1.37
+    }
+   ],
+   "totals": {
+    "point": 232.5,
+    "over": 0.5003
+   },
+   "pred": {
+    "winner": "Los Angeles Lakers",
+    "line": 232.5,
+    "goals": "Over",
+    "goalsProb": 0.5,
+    "winnerProb": 0.7076
+   },
+   "status": "pending"
+  },
+  {
+   "id": "1e7f8e612c3e7710a92ac41b14e3b051",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Oklahoma City Thunder",
+   "away": "Utah Jazz",
+   "start": "2027-01-03T01:10:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Oklahoma City Thunder",
+     "prob": 0.812,
+     "best": 1.19
+    },
+    {
+     "name": "Utah Jazz",
+     "prob": 0.188,
+     "best": 5.8
+    }
+   ],
+   "totals": {
+    "point": 230.5,
+    "over": 0.5038
+   },
+   "pred": {
+    "winner": "Oklahoma City Thunder",
+    "line": 230.5,
+    "goals": "Over",
+    "goalsProb": 0.504,
+    "winnerProb": 0.812
+   },
+   "status": "pending"
+  },
+  {
+   "id": "9ccc2fa4f4cd5aa99a38b73643b55eea",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Golden State Warriors",
+   "away": "Brooklyn Nets",
+   "start": "2027-01-03T01:40:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Golden State Warriors",
+     "prob": 0.7342,
+     "best": 1.35
+    },
+    {
+     "name": "Brooklyn Nets",
+     "prob": 0.2658,
+     "best": 3.75
+    }
+   ],
+   "totals": {
+    "point": 225.5,
+    "over": 0.5031
+   },
+   "pred": {
+    "winner": "Golden State Warriors",
+    "line": 225.5,
+    "goals": "Over",
+    "goalsProb": 0.503,
+    "winnerProb": 0.7342
+   },
+   "status": "pending"
+  },
+  {
+   "id": "4689bc57e22f0b88c6634d587940099d",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Phoenix Suns",
+   "away": "Sacramento Kings",
+   "start": "2027-01-03T02:10:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Phoenix Suns",
+     "prob": 0.8341,
+     "best": 1.16
+    },
+    {
+     "name": "Sacramento Kings",
+     "prob": 0.1659,
+     "best": 6.6
+    }
+   ],
+   "totals": {
+    "point": 225.5,
+    "over": 0.4989
+   },
+   "pred": {
+    "winner": "Phoenix Suns",
+    "line": 225.5,
+    "goals": "Under",
+    "goalsProb": 0.501,
+    "winnerProb": 0.8341
+   },
+   "status": "pending"
+  },
+  {
+   "id": "ed918300f9d1e14479a4abc1524783f5",
+   "sport": "basketball_nba",
+   "league": "NBA",
+   "home": "Portland Trail Blazers",
+   "away": "Boston Celtics",
+   "start": "2027-01-03T03:10:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Portland Trail Blazers",
+     "prob": 0.4773,
+     "best": 1.96
+    },
+    {
+     "name": "Boston Celtics",
+     "prob": 0.5227,
+     "best": 1.79
+    }
+   ],
+   "totals": null,
+   "pred": {
+    "winner": "Boston Celtics",
+    "winnerProb": 0.5227
+   },
+   "status": "pending"
+  },
+  {
+   "id": "4a44ba4af189b53114dec27d2732e98e",
+   "sport": "soccer_italy_serie_a",
+   "league": "Serie A - Italy",
+   "home": "Inter Milan",
+   "away": "Sassuolo",
+   "start": "2027-01-03T11:30:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Inter Milan",
+     "prob": 0.7685,
+     "best": 1.27
+    },
+    {
+     "name": "Draw",
+     "prob": 0.1375,
+     "best": 7.6
+    },
+    {
+     "name": "Sassuolo",
+     "prob": 0.0941,
+     "best": 12.5
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.5209
+   },
+   "pred": {
+    "winner": "Inter Milan",
+    "line": 3.5,
+    "goals": "Over",
+    "goalsProb": 0.521,
+    "winnerProb": 0.7685,
+    "xg": [
+     2.85,
+     0.95
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.578,
+    "score": [
+     2,
+     0
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "53155e04237a95a51fdf43b877839d10",
+   "sport": "soccer_spain_la_liga",
+   "league": "La Liga - Spain",
+   "home": "Villarreal",
+   "away": "Sevilla",
+   "start": "2027-01-03T13:00:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Villarreal",
+     "prob": 0.4991,
+     "best": 1.99
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2449,
+     "best": 4.06
+    },
+    {
+     "name": "Sevilla",
+     "prob": 0.256,
+     "best": 4.1
+    }
+   ],
+   "totals": {
+    "point": 2.5,
+    "over": 0.6001
+   },
+   "pred": {
+    "winner": "Villarreal",
+    "line": 2.5,
+    "goals": "Over",
+    "goalsProb": 0.6,
+    "winnerProb": 0.4991,
+    "xg": [
+     1.85,
+     1.25
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.601,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "6776264263d5e568f589adf3611aea7b",
+   "sport": "soccer_epl",
+   "league": "EPL",
+   "home": "Chelsea",
+   "away": "Newcastle United",
+   "start": "2027-01-03T14:00:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Chelsea",
+     "prob": 0.5349,
+     "best": 1.85
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2364,
+     "best": 4.3
+    },
+    {
+     "name": "Newcastle United",
+     "prob": 0.2287,
+     "best": 4.6
+    }
+   ],
+   "totals": {
+    "point": 2.5,
+    "over": 0.6065
+   },
+   "pred": {
+    "winner": "Chelsea",
+    "line": 2.5,
+    "goals": "Over",
+    "goalsProb": 0.607,
+    "winnerProb": 0.5349,
+    "xg": [
+     1.9,
+     1.2
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.594,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "59cacc326bd8d731bcd2319bd9a58cd2",
+   "sport": "soccer_italy_serie_a",
+   "league": "Serie A - Italy",
+   "home": "Udinese",
+   "away": "Atalanta BC",
+   "start": "2027-01-03T14:00:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Udinese",
+     "prob": 0.2806,
+     "best": 3.7
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2594,
+     "best": 3.85
+    },
+    {
+     "name": "Atalanta BC",
+     "prob": 0.46,
+     "best": 2.16
+    }
+   ],
+   "totals": {
+    "point": 2.5,
+    "over": 0.5809
+   },
+   "pred": {
+    "winner": "Atalanta BC",
+    "line": 2.5,
+    "goals": "Over",
+    "goalsProb": 0.581,
+    "winnerProb": 0.46,
+    "xg": [
+     1.3,
+     1.7
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.595,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "e38c9cf0c412a729c225fa2b844f4ee4",
+   "sport": "soccer_italy_serie_a",
+   "league": "Serie A - Italy",
+   "home": "Como",
+   "away": "Lecce",
+   "start": "2027-01-03T14:00:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Como",
+     "prob": 0.7546,
+     "best": 1.29
+    },
+    {
+     "name": "Draw",
+     "prob": 0.1521,
+     "best": 7
+    },
+    {
+     "name": "Lecce",
+     "prob": 0.0933,
+     "best": 11.9
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.4332
+   },
+   "pred": {
+    "winner": "Como",
+    "line": 3.5,
+    "goals": "Under",
+    "goalsProb": 0.567,
+    "winnerProb": 0.7546,
+    "xg": [
+     2.55,
+     0.8
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.508,
+    "score": [
+     2,
+     0
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "16d4202a7f755779fa815ff5d73699b1",
+   "sport": "soccer_france_ligue_one",
+   "league": "Ligue 1 - France",
+   "home": "Le Mans FC",
+   "away": "Lyon",
+   "start": "2027-01-03T14:00:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Le Mans FC",
+     "prob": 0.2495,
+     "best": 4.16
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2687,
+     "best": 3.75
+    },
+    {
+     "name": "Lyon",
+     "prob": 0.4818,
+     "best": 2.02
+    }
+   ],
+   "totals": {
+    "point": 2.5,
+    "over": 0.4973
+   },
+   "pred": {
+    "winner": "Lyon",
+    "line": 2.5,
+    "goals": "Under",
+    "goalsProb": 0.503,
+    "winnerProb": 0.4818,
+    "xg": [
+     1.1,
+     1.6
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.532,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "fc024ad509a94c943ee4a8f95afbd47a",
+   "sport": "soccer_spain_la_liga",
+   "league": "La Liga - Spain",
+   "home": "Real Madrid",
+   "away": "Getafe",
+   "start": "2027-01-03T15:15:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Real Madrid",
+     "prob": 0.8795,
+     "best": 1.11
+    },
+    {
+     "name": "Draw",
+     "prob": 0.0804,
+     "best": 14.5
+    },
+    {
+     "name": "Getafe",
+     "prob": 0.0401,
+     "best": 33
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.5238
+   },
+   "pred": {
+    "winner": "Real Madrid",
+    "line": 3.5,
+    "goals": "Over",
+    "goalsProb": 0.524,
+    "winnerProb": 0.8795,
+    "xg": [
+     3.25,
+     0.55
+    ],
+    "btts": "No",
+    "bttsProb": 0.594,
+    "score": [
+     3,
+     0
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "21a1e2ea6ee3772f08e760905c541ce9",
+   "sport": "soccer_france_ligue_one",
+   "league": "Ligue 1 - France",
+   "home": "Paris FC",
+   "away": "Le Havre",
+   "start": "2027-01-03T16:15:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Paris FC",
+     "prob": 0.7054,
+     "best": 1.37
+    },
+    {
+     "name": "Draw",
+     "prob": 0.1794,
+     "best": 5.6
+    },
+    {
+     "name": "Le Havre",
+     "prob": 0.1152,
+     "best": 9.5
+    }
+   ],
+   "totals": {
+    "point": 3.5,
+    "over": 0.4035
+   },
+   "pred": {
+    "winner": "Paris FC",
+    "line": 3.5,
+    "goals": "Under",
+    "goalsProb": 0.597,
+    "winnerProb": 0.7054,
+    "xg": [
+     2.35,
+     0.85
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.518,
+    "score": [
+     2,
+     0
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "98c1ced08a0ac8a0b3456f9d863eaae4",
+   "sport": "soccer_france_ligue_one",
+   "league": "Ligue 1 - France",
+   "home": "Lille",
+   "away": "Strasbourg",
+   "start": "2027-01-03T16:15:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Lille",
+     "prob": 0.5009,
+     "best": 1.96
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2639,
+     "best": 3.75
+    },
+    {
+     "name": "Strasbourg",
+     "prob": 0.2351,
+     "best": 4.32
+    }
+   ],
+   "totals": {
+    "point": 2.5,
+    "over": 0.5086
+   },
+   "pred": {
+    "winner": "Lille",
+    "line": 2.5,
+    "goals": "Over",
+    "goalsProb": 0.509,
+    "winnerProb": 0.5009,
+    "xg": [
+     1.65,
+     1.05
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.525,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "71ae98755d91051c7f0644ef3f811520",
+   "sport": "soccer_epl",
+   "league": "EPL",
+   "home": "Manchester City",
+   "away": "Tottenham Hotspur",
+   "start": "2027-01-03T16:30:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Manchester City",
+     "prob": 0.5652,
+     "best": 1.74
+    },
+    {
+     "name": "Draw",
+     "prob": 0.2299,
+     "best": 4.4
+    },
+    {
+     "name": "Tottenham Hotspur",
+     "prob": 0.205,
+     "best": 5.2
+    }
+   ],
+   "totals": {
+    "point": 2.5,
+    "over": 0.5944
+   },
+   "pred": {
+    "winner": "Manchester City",
+    "line": 2.5,
+    "goals": "Over",
+    "goalsProb": 0.594,
+    "winnerProb": 0.5652,
+    "xg": [
+     1.95,
+     1.1
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.572,
+    "score": [
+     1,
+     1
+    ]
+   },
+   "status": "pending"
+  },
+  {
+   "id": "a4b6f876d00cf267fe28f4bca33b3f4e",
+   "sport": "soccer_italy_serie_a",
+   "league": "Serie A - Italy",
+   "home": "Parma",
+   "away": "Napoli",
+   "start": "2027-01-03T17:00:00Z",
+   "saved": "2027-01-02T05:28:39.859Z",
+   "probs": [
+    {
+     "name": "Parma",
+     "prob": 0.1304,
+     "best": 8.5
+    },
+    {
+     "name": "Draw",
+     "prob": 0.1972,
+     "best": 5.1
+    },
+    {
+     "name": "Napoli",
+     "prob": 0.6725,
+     "best": 1.46
+    }
+   ],
+   "totals": {
+    "point": 2.5,
+    "over": 0.5786
+   },
+   "pred": {
+    "winner": "Napoli",
+    "line": 2.5,
+    "goals": "Over",
+    "goalsProb": 0.579,
+    "winnerProb": 0.6725,
+    "xg": [
+     0.85,
+     2.15
+    ],
+    "btts": "Yes",
+    "bttsProb": 0.506,
+    "score": [
+     0,
+     2
+    ]
+   },
+   "status": "pending"
+  }
+ ]
+}

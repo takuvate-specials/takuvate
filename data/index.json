@@ -1,24 +1,39 @@
 {
- "updated": "2027-01-01T23:20:33.409Z",
+ "updated": "2027-01-02T05:28:39.859Z",
  "days": [
   {
-   "date": "2027-01-02",
-   "matches": 20,
+   "date": "2027-01-03",
+   "matches": 19,
    "done": 0,
    "hits": {}
   },
   {
-   "date": "2027-01-01",
-   "matches": 2,
-   "done": 1,
+   "date": "2027-01-02",
+   "matches": 28,
+   "done": 5,
    "hits": {
     "result": [
-     1,
-     1
+     4,
+     5
     ],
     "goals": [
-     0,
-     1
+     2,
+     5
+    ]
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "matches": 2,
+   "done": 2,
+   "hits": {
+    "result": [
+     2,
+     2
+    ],
+    "goals": [
+     1,
+     2
     ],
     "btts": [
      0,
@@ -114,11 +129,18 @@
  ],
  "accas": [
   {
+   "date": "2027-01-02",
+   "odds": 17.89,
+   "picks": 7,
+   "won": 0,
+   "status": "pending"
+  },
+  {
    "date": "2027-01-01",
    "odds": 22.15,
    "picks": 6,
-   "won": 1,
-   "status": "pending"
+   "won": 3,
+   "status": "lost"
   },
   {
    "date": "2026-12-13",
